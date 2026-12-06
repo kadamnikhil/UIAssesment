@@ -1282,16 +1282,9 @@ class _JournalCard extends StatelessWidget {
                 ),
               );
             },
-            // child: SvgPicture.asset(
-            //   'assets/images/journal_image.svg',
-            //   fit: BoxFit.contain,
-            // ),
-            // Image.asset(
-            //   'assets/images/journalbook.png',
-            //   width: width,
-            //   fit: BoxFit.contain,
-            //   errorBuilder: (_, _, _) => const SizedBox(height: 180, child: Center(child: Text("SANIYA'S JOURNAL"))),
-            // ),
+            child: Image.asset(
+              'assets/images/journalbook.png',
+            ),
           ),
         );
       },
