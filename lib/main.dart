@@ -12,7 +12,7 @@ class CosmicApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Cosmic Clock',
+      title: 'UI Assessment',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,

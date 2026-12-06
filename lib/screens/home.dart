@@ -75,18 +75,34 @@ class _HomePageState extends State<HomePage> {
                     bottom: false,
                     child: Stack(
                       children: [
-                        Positioned(top: 10, left: 24, child: SvgPicture.asset("assets/images/background.svg")),
+                        Positioned(
+                          top: 10,
+                          left: 24,
+                          child: SvgPicture.asset(
+                            "assets/images/background.svg",
+                          ),
+                        ),
                         Positioned.fill(
                           child: Padding(
                             padding: const EdgeInsets.only(bottom: 6),
-                            child: _ConcentricDials(years: years, months: months, days: days, hours: hours, minutes: minutes, seconds: seconds),
+                            child: _ConcentricDials(
+                              years: years,
+                              months: months,
+                              days: days,
+                              hours: hours,
+                              minutes: minutes,
+                              seconds: seconds,
+                            ),
                           ),
                         ),
                         Positioned(
                           top: 10,
                           left: 0,
                           right: 10,
-                          child: _Header(onProfileTap: () => {}, onNotificationTap: () => {}),
+                          child: _Header(
+                            onProfileTap: () => {},
+                            onNotificationTap: () => {},
+                          ),
                         ),
                       ],
                     ),
@@ -94,16 +110,16 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
             ),
-            Transform.translate(offset: const Offset(0, -1), child: const _HomeSheet()),
+            Transform.translate(
+              offset: const Offset(0, -1),
+              child: const _HomeSheet(),
+            ),
           ],
         ),
       ),
       bottomNavigationBar: const HomeBottomBar(selectedIndex: 0),
     );
   }
-
-   
- 
 }
 
 class _Header extends StatelessWidget {
@@ -125,17 +141,32 @@ class _Header extends StatelessWidget {
               children: [
                 Text(
                   'Good Evening,',
-                  style: TextStyle(fontFamily: 'Outfit', fontSize: 13, color: Color(0xFFA0C4C9)),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13,
+                    color: Color(0xFFA0C4C9),
+                  ),
                 ),
                 SizedBox(height: 2),
                 Text(
                   'Saniya',
-                  style: TextStyle(fontFamily: 'Outfit', fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white, height: 1.15),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                    height: 1.15,
+                  ),
                 ),
                 SizedBox(height: 4),
                 Text(
                   'Air • Mutable • Mercury',
-                  style: TextStyle(fontFamily: 'Outfit', fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF87B7BD)),
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF87B7BD),
+                  ),
                 ),
               ],
             ),
@@ -154,7 +185,10 @@ class _Header extends StatelessWidget {
       child: Container(
         width: 46,
         height: 46,
-        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          shape: BoxShape.circle,
+        ),
         child: Icon(icon, size: 22, color: const Color(0xFF13444C)),
       ),
     );
@@ -213,17 +247,29 @@ class _HomeSheet extends StatelessWidget {
                   children: [
                     Text(
                       "Gemini",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
                     ),
                     SizedBox(height: 2),
                     Text(
                       "13 August 2026",
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.43)),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.43),
+                      ),
                     ),
                     SizedBox(height: 14),
                     Text(
                       "Your natural curiosity is your strength today. Stay open to new ideas, but give yourself time to focus before making decisions.",
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white,
+                      ),
                     ),
                   ],
                 ),
@@ -231,14 +277,28 @@ class _HomeSheet extends StatelessWidget {
             ],
           ),
         ),
-        Positioned(top: 0, right: 25, child: Image.asset("assets/images/gemini_sign.png")),
-        Positioned(top: 0, left: 0, child: Text("TODAY'S HOROSCOPE", style: _sectionStyle)),
+        Positioned(
+          top: 0,
+          right: 25,
+          child: Image.asset("assets/images/gemini_sign.png"),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          child: Text("TODAY'S HOROSCOPE", style: _sectionStyle),
+        ),
       ],
     );
   }
 }
 
-const _sectionStyle = TextStyle(fontFamily: 'Outfit', fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF8E989A), letterSpacing: 0.6);
+const _sectionStyle = TextStyle(
+  fontFamily: 'Outfit',
+  fontSize: 13,
+  fontWeight: FontWeight.w700,
+  color: Color(0xFF8E989A),
+  letterSpacing: 0.6,
+);
 
 class _GoalCard extends StatelessWidget {
   const _GoalCard();
@@ -253,7 +313,9 @@ class _GoalCard extends StatelessWidget {
           height: height,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
-            gradient: const LinearGradient(colors: [Color(0xFFEAF4F5), Color(0xFFD8EDF0)]),
+            gradient: const LinearGradient(
+              colors: [Color(0xFFEAF4F5), Color(0xFFD8EDF0)],
+            ),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(24),
@@ -264,42 +326,67 @@ class _GoalCard extends StatelessWidget {
                   bottom: 0,
                   width: 326 * scale,
                   height: 88 * scale,
-                  child: Image.asset('assets/images/Vector_1.png', fit: BoxFit.fill, errorBuilder: (_, _, _) => const SizedBox()),
+                  child: Image.asset(
+                    'assets/images/Vector_1.png',
+                    fit: BoxFit.fill,
+                    errorBuilder: (_, _, _) => const SizedBox(),
+                  ),
                 ),
                 Positioned(
                   left: 92 * scale,
                   top: 42 * scale,
                   width: 172 * scale,
                   height: 66 * scale,
-                  child: Image.asset('assets/images/Vector.png', fit: BoxFit.fill, errorBuilder: (_, _, _) => const SizedBox()),
+                  child: Image.asset(
+                    'assets/images/Vector.png',
+                    fit: BoxFit.fill,
+                    errorBuilder: (_, _, _) => const SizedBox(),
+                  ),
                 ),
                 Positioned(
                   left: 210 * scale,
                   top: 14 * scale,
                   width: 24 * scale,
                   height: 30 * scale,
-                  child: Image.asset('assets/images/flag.png', fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox()),
+                  child: Image.asset(
+                    'assets/images/flag.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) => const SizedBox(),
+                  ),
                 ),
                 Positioned(
                   left: 0,
                   bottom: 0,
                   width: 198 * scale,
                   height: 70 * scale,
-                  child: Image.asset('assets/images/Vector_3.png', fit: BoxFit.fill, errorBuilder: (_, _, _) => const SizedBox()),
+                  child: Image.asset(
+                    'assets/images/Vector_3.png',
+                    fit: BoxFit.fill,
+                    errorBuilder: (_, _, _) => const SizedBox(),
+                  ),
                 ),
                 Positioned(
                   right: 0,
                   bottom: 0,
                   width: 192 * scale,
                   height: 107 * scale,
-                  child: Image.asset('assets/images/Vector_2.png', fit: BoxFit.fill, errorBuilder: (_, _, _) => const SizedBox()),
+                  child: Image.asset(
+                    'assets/images/Vector_2.png',
+                    fit: BoxFit.fill,
+                    errorBuilder: (_, _, _) => const SizedBox(),
+                  ),
                 ),
                 Positioned(
                   top: 18 * scale,
                   left: 20 * scale,
                   child: Text(
                     'No Goals Yet',
-                    style: TextStyle(fontFamily: 'Outfit', fontSize: 20 * scale, fontWeight: FontWeight.w800, color: const Color(0xFF111827)),
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 20 * scale,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF111827),
+                    ),
                   ),
                 ),
                 Positioned(
@@ -307,7 +394,12 @@ class _GoalCard extends StatelessWidget {
                   left: 20 * scale,
                   child: Text(
                     'Let your intentions guide\nyour journey.',
-                    style: TextStyle(fontFamily: 'Outfit', fontSize: 13.5 * scale, color: const Color(0xFF374151), height: 1.25),
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.5 * scale,
+                      color: const Color(0xFF374151),
+                      height: 1.25,
+                    ),
                   ),
                 ),
                 Positioned(
@@ -321,16 +413,28 @@ class _GoalCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.95), width: 1.5),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.95),
+                          width: 1.5,
+                        ),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.add, color: Colors.white, size: 18 * scale),
+                          Icon(
+                            Icons.add,
+                            color: Colors.white,
+                            size: 18 * scale,
+                          ),
                           SizedBox(width: 6 * scale),
                           Text(
                             'Create Your Goal',
-                            style: TextStyle(fontFamily: 'Outfit', fontSize: 15 * scale, fontWeight: FontWeight.w700, color: Colors.white),
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 15 * scale,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
                           ),
                         ],
                       ),
@@ -352,29 +456,48 @@ void _createGoal(BuildContext context) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
     builder: (context) {
       return Padding(
-        padding: EdgeInsets.fromLTRB(24, 18, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(
+          24,
+          18,
+          24,
+          24 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               'Create Your Goal',
-              style: TextStyle(fontFamily: 'Outfit', fontSize: 20, fontWeight: FontWeight.w700, color: Color(0xFF111827)),
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF111827),
+              ),
             ),
             const SizedBox(height: 14),
             TextField(
               controller: title,
-              style: const TextStyle(fontFamily: 'Outfit', color: Color(0xFF111827)),
-              decoration: const InputDecoration(hintText: 'What do you want to focus on?'),
+              style: const TextStyle(
+                fontFamily: 'Outfit',
+                color: Color(0xFF111827),
+              ),
+              decoration: const InputDecoration(
+                hintText: 'What do you want to focus on?',
+              ),
             ),
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: const Color(0xFF14474D)),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF14474D),
+                ),
                 onPressed: () => Navigator.pop(context),
                 child: const Text('Save'),
               ),
@@ -399,7 +522,13 @@ class _HoroscopeCard extends StatelessWidget {
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 14, offset: const Offset(0, 4))],
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.12),
+                blurRadius: 14,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(24),
@@ -407,9 +536,17 @@ class _HoroscopeCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 const DecoratedBox(
-                  decoration: BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF0F3A41), Color(0xFF0A262C)])),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF0F3A41), Color(0xFF0A262C)],
+                    ),
+                  ),
                 ),
-                Image.asset('assets/images/horoscope_bg.png', fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox()),
+                Image.asset(
+                  'assets/images/horoscope_bg.png',
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox(),
+                ),
                 const Padding(
                   padding: EdgeInsets.fromLTRB(20, 18, 20, 14),
                   child: Column(
@@ -417,12 +554,22 @@ class _HoroscopeCard extends StatelessWidget {
                     children: [
                       Text(
                         'Gemini',
-                        style: TextStyle(fontFamily: 'Outfit', fontSize: 21, fontWeight: FontWeight.w700, color: Colors.white),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
                       SizedBox(height: 2),
                       Text(
                         '13 August 2026',
-                        style: TextStyle(fontFamily: 'Outfit', fontSize: 12.5, fontWeight: FontWeight.w500, color: Color(0xFF7CA6AC)),
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF7CA6AC),
+                        ),
                       ),
                       SizedBox(height: 12),
                       Expanded(
@@ -430,7 +577,12 @@ class _HoroscopeCard extends StatelessWidget {
                           'Your natural curiosity is your strength today. Stay open to new ideas, but give yourself time to focus before making decisions.',
                           maxLines: 4,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontFamily: 'Outfit', fontSize: 13, color: Color(0xFFD4E8EB), height: 1.35),
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13,
+                            color: Color(0xFFD4E8EB),
+                            height: 1.35,
+                          ),
                         ),
                       ),
                       Align(
@@ -440,10 +592,19 @@ class _HoroscopeCard extends StatelessWidget {
                           children: [
                             Text(
                               'Read more',
-                              style: TextStyle(fontFamily: 'Outfit', fontSize: 12.5, fontWeight: FontWeight.w600, color: Color(0xFF8BB5BB)),
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF8BB5BB),
+                              ),
                             ),
                             SizedBox(width: 4),
-                            Icon(Icons.arrow_forward_ios_rounded, size: 11, color: Color(0xFF8BB5BB)),
+                            Icon(
+                              Icons.arrow_forward_ios_rounded,
+                              size: 11,
+                              color: Color(0xFF8BB5BB),
+                            ),
                           ],
                         ),
                       ),
@@ -459,7 +620,11 @@ class _HoroscopeCard extends StatelessWidget {
           top: -12,
           width: 86,
           height: 72,
-          child: Image.asset('assets/images/sign.png', fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox()),
+          child: Image.asset(
+            'assets/images/sign.png',
+            fit: BoxFit.contain,
+            errorBuilder: (_, _, _) => const SizedBox(),
+          ),
         ),
       ],
     );
@@ -473,7 +638,8 @@ class _NumerologyCard extends StatefulWidget {
   State<_NumerologyCard> createState() => _NumerologyCardState();
 }
 
-class _NumerologyCardState extends State<_NumerologyCard> with SingleTickerProviderStateMixin {
+class _NumerologyCardState extends State<_NumerologyCard>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _revealController;
 
   bool _isRevealed = false;
@@ -482,12 +648,15 @@ class _NumerologyCardState extends State<_NumerologyCard> with SingleTickerProvi
   @override
   void initState() {
     super.initState();
-    _revealController = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))
-      ..addStatusListener((status) {
-        if (status == AnimationStatus.completed && mounted) {
-          setState(() => _isRevealed = true);
-        }
-      });
+    _revealController =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 1400),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed && mounted) {
+            setState(() => _isRevealed = true);
+          }
+        });
   }
 
   @override
@@ -505,152 +674,163 @@ class _NumerologyCardState extends State<_NumerologyCard> with SingleTickerProvi
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      hint: _isRevealed ? 'Lucky number 5 revealed' : 'Double tap to reveal your lucky number',
+      hint: _isRevealed
+          ? 'Lucky number 5 revealed'
+          : 'Double tap to reveal your lucky number',
       child: MouseRegion(
-        cursor: _isRevealed ? SystemMouseCursors.basic : SystemMouseCursors.click,
+        cursor: _isRevealed
+            ? SystemMouseCursors.basic
+            : SystemMouseCursors.click,
         child: GestureDetector(
           key: const Key('numerology_card'),
           onTap: _handleTap,
           behavior: HitTestBehavior.opaque,
           child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
-          child: AspectRatio(
-            aspectRatio: 351 / 330,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final scale = constraints.maxWidth / 351.0;
-                return AnimatedBuilder(
-                  animation: _revealController,
-                  builder: (context, _) {
-                    final double revealProgress;
-                    final double orbitAngle;
-                    final double ringTilt;
-                    final double ringHighlightAngle;
-                    final double floatOffset;
-                    final double spherePulse;
-                    final double glowIntensity;
-                    final double fiveOpacity;
-                    final double fiveScale;
+            borderRadius: BorderRadius.circular(24),
+            child: AspectRatio(
+              aspectRatio: 351 / 330,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final scale = constraints.maxWidth / 351.0;
+                  return AnimatedBuilder(
+                    animation: _revealController,
+                    builder: (context, _) {
+                      final double revealProgress;
+                      final double orbitAngle;
+                      final double ringTilt;
+                      final double ringHighlightAngle;
+                      final double floatOffset;
+                      final double spherePulse;
+                      final double glowIntensity;
+                      final double fiveOpacity;
+                      final double fiveScale;
 
-                    if (_isRevealed) {
-                      revealProgress = 0.0;
-                      orbitAngle = 0.0;
-                      ringTilt = _restingRingTilt;
-                      ringHighlightAngle = 0.0;
-                      floatOffset = 0.0;
-                      spherePulse = 1.0;
-                      glowIntensity = 0.0;
-                      fiveOpacity = 1.0;
-                      fiveScale = 1.0;
-                    } else if (_revealController.value > 0) {
-                      final t = _revealController.value;
-                      final easeInOut = Curves.easeInOutCubic.transform(t);
-                      revealProgress = t;
-                      orbitAngle = 2 * math.pi * easeInOut;
+                      if (_isRevealed) {
+                        revealProgress = 0.0;
+                        orbitAngle = 0.0;
+                        ringTilt = _restingRingTilt;
+                        ringHighlightAngle = 0.0;
+                        floatOffset = 0.0;
+                        spherePulse = 1.0;
+                        glowIntensity = 0.0;
+                        fiveOpacity = 1.0;
+                        fiveScale = 1.0;
+                      } else if (_revealController.value > 0) {
+                        final t = _revealController.value;
+                        final easeInOut = Curves.easeInOutCubic.transform(t);
+                        revealProgress = t;
+                        orbitAngle = 2 * math.pi * easeInOut;
 
-                      if (t < 0.42) {
-                        final p = Curves.easeInOutSine.transform(t / 0.42);
-                        ringTilt = _restingRingTilt + (-0.28 - _restingRingTilt) * p;
+                        if (t < 0.42) {
+                          final p = Curves.easeInOutSine.transform(t / 0.42);
+                          ringTilt =
+                              _restingRingTilt + (-0.28 - _restingRingTilt) * p;
+                        } else {
+                          final p = Curves.easeOutCubic.transform(
+                            (t - 0.42) / 0.58,
+                          );
+                          ringTilt = -0.28 + (_restingRingTilt - (-0.28)) * p;
+                        }
+
+                        ringHighlightAngle = 2 * math.pi * easeInOut;
+                        floatOffset = -3.0 * math.sin(math.pi * t);
+                        spherePulse = 1.0 + 0.05 * math.sin(math.pi * t);
+                        glowIntensity = math.sin(
+                          math.pi * Curves.easeInOut.transform(t),
+                        );
+
+                        final fiveT = ((t - 0.30) / 0.65).clamp(0.0, 1.0);
+                        fiveOpacity = Curves.easeInOut.transform(fiveT);
+                        fiveScale =
+                            0.32 +
+                            (1.0 - 0.32) * Curves.easeOutBack.transform(fiveT);
                       } else {
-                        final p = Curves.easeOutCubic.transform((t - 0.42) / 0.58);
-                        ringTilt = -0.28 + (_restingRingTilt - (-0.28)) * p;
+                        // Initial starting phase: completely stationary until tapped
+                        revealProgress = 0.0;
+                        orbitAngle = 0.0;
+                        ringTilt = _restingRingTilt;
+                        ringHighlightAngle = 0.0;
+                        floatOffset = 0.0;
+                        spherePulse = 1.0;
+                        glowIntensity = 0.0;
+                        fiveOpacity = 0.0;
+                        fiveScale = 0.32;
                       }
 
-                      ringHighlightAngle = 2 * math.pi * easeInOut;
-                      floatOffset = -3.0 * math.sin(math.pi * t);
-                      spherePulse = 1.0 + 0.05 * math.sin(math.pi * t);
-                      glowIntensity = math.sin(math.pi * Curves.easeInOut.transform(t));
-
-                      final fiveT = ((t - 0.30) / 0.65).clamp(0.0, 1.0);
-                      fiveOpacity = Curves.easeInOut.transform(fiveT);
-                      fiveScale = 0.32 + (1.0 - 0.32) * Curves.easeOutBack.transform(fiveT);
-                    } else {
-                      // Initial starting phase: completely stationary until tapped
-                      revealProgress = 0.0;
-                      orbitAngle = 0.0;
-                      ringTilt = _restingRingTilt;
-                      ringHighlightAngle = 0.0;
-                      floatOffset = 0.0;
-                      spherePulse = 1.0;
-                      glowIntensity = 0.0;
-                      fiveOpacity = 0.0;
-                      fiveScale = 0.32;
-                    }
-
-                    return Stack(
-                      children: [
-                        Positioned.fill(
-                          child: CustomPaint(
-                            painter: _NumerologyPainter(
-                              scale: scale,
-                              revealProgress: revealProgress,
-                              orbitAngle: orbitAngle,
-                              ringTilt: ringTilt,
-                              ringHighlightAngle: ringHighlightAngle,
-                              floatOffset: floatOffset,
-                              spherePulse: spherePulse,
-                              glowIntensity: glowIntensity,
-                              fiveOpacity: fiveOpacity,
-                              fiveScale: fiveScale,
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          top: 15 * scale,
-                          left: 0,
-                          right: 0,
-                          child: Center(
-                            child: Text(
-                              'Lucky Number',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 16.5 * scale,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF1C6370),
+                      return Stack(
+                        children: [
+                          Positioned.fill(
+                            child: CustomPaint(
+                              painter: _NumerologyPainter(
+                                scale: scale,
+                                revealProgress: revealProgress,
+                                orbitAngle: orbitAngle,
+                                ringTilt: ringTilt,
+                                ringHighlightAngle: ringHighlightAngle,
+                                floatOffset: floatOffset,
+                                spherePulse: spherePulse,
+                                glowIntensity: glowIntensity,
+                                fiveOpacity: fiveOpacity,
+                                fiveScale: fiveScale,
                               ),
                             ),
                           ),
-                        ),
-                        Positioned(
-                          left: 16 * scale,
-                          right: 16 * scale,
-                          top: 226 * scale,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Today’s guidance:',
+                          Positioned(
+                            top: 15 * scale,
+                            left: 0,
+                            right: 0,
+                            child: Center(
+                              child: Text(
+                                'Lucky Number',
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 15 * scale,
+                                  fontSize: 16.5 * scale,
                                   fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF081C20),
+                                  color: const Color(0xFF1C6370),
                                 ),
                               ),
-                              SizedBox(height: 6 * scale),
-                              Text(
-                                'Stay open to unexpected opportunities. Trust your instincts, explore something new, and avoid overthinking your next move.',
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 13 * scale,
-                                  fontWeight: FontWeight.w400,
-                                  color: const Color(0xFF595959),
-                                  height: 1.38,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ],
-                    );
-                  },
-                );
-              },
+                          Positioned(
+                            left: 16 * scale,
+                            right: 16 * scale,
+                            top: 226 * scale,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Today’s guidance:',
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 15 * scale,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF081C20),
+                                  ),
+                                ),
+                                SizedBox(height: 6 * scale),
+                                Text(
+                                  'Stay open to unexpected opportunities. Trust your instincts, explore something new, and avoid overthinking your next move.',
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 13 * scale,
+                                    fontWeight: FontWeight.w400,
+                                    color: const Color(0xFF595959),
+                                    height: 1.38,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           ),
         ),
       ),
-    ),
     );
   }
 }
@@ -672,7 +852,14 @@ class _InnerDigitSpec {
   final double size;
   final double opacity;
 
-  const _InnerDigitSpec(this.text, this.angle, this.radius, this.tilt, this.size, this.opacity);
+  const _InnerDigitSpec(
+    this.text,
+    this.angle,
+    this.radius,
+    this.tilt,
+    this.size,
+    this.opacity,
+  );
 }
 
 class _NumerologyPainter extends CustomPainter {
@@ -760,7 +947,9 @@ class _NumerologyPainter extends CustomPainter {
         sphereCenter,
         sphereRadius * (1.28 + 0.14 * glowIntensity),
         Paint()
-          ..color = const Color(0xFF87DBEA).withValues(alpha: 0.42 * glowIntensity)
+          ..color = const Color(
+            0xFF87DBEA,
+          ).withValues(alpha: 0.42 * glowIntensity)
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, 18 * s),
       );
     }
@@ -769,7 +958,10 @@ class _NumerologyPainter extends CustomPainter {
     _drawOrbitalRing(canvas, s, sphereCenter, backHalf: true);
 
     // 3D Sphere base
-    final sphereRect = Rect.fromCircle(center: sphereCenter, radius: sphereRadius);
+    final sphereRect = Rect.fromCircle(
+      center: sphereCenter,
+      radius: sphereRadius,
+    );
     canvas.drawCircle(
       sphereCenter,
       sphereRadius,
@@ -819,7 +1011,10 @@ class _NumerologyPainter extends CustomPainter {
 
       if (revealProgress > 0.0) {
         final stagger = (i % 5) * 0.055;
-        final localT = ((revealProgress - stagger) / (1.0 - stagger)).clamp(0.0, 1.0);
+        final localT = ((revealProgress - stagger) / (1.0 - stagger)).clamp(
+          0.0,
+          1.0,
+        );
         final wave = math.sin(math.pi * localT);
         final dx = d.x - 176.547;
         final dy = d.y - 93.5;
@@ -842,21 +1037,27 @@ class _NumerologyPainter extends CustomPainter {
             fontWeight: FontWeight.w600,
             height: 1.0,
             foreground: Paint()
-              ..shader = LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  const Color(0xFF155662).withValues(alpha: alpha),
-                  const Color(0xFFE4FBFF).withValues(alpha: alpha),
-                ],
-              ).createShader(Rect.fromLTWH(0, 0, d.size * s, d.size * 1.15 * s)),
+              ..shader =
+                  LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      const Color(0xFF155662).withValues(alpha: alpha),
+                      const Color(0xFFE4FBFF).withValues(alpha: alpha),
+                    ],
+                  ).createShader(
+                    Rect.fromLTWH(0, 0, d.size * s, d.size * 1.15 * s),
+                  ),
           ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
 
       canvas.save();
-      canvas.translate(d.x * s + offsetX + tp.width / 2, d.y * s + offsetY + tp.height / 2);
+      canvas.translate(
+        d.x * s + offsetX + tp.width / 2,
+        d.y * s + offsetY + tp.height / 2,
+      );
       canvas.scale(digitScale);
       tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
       canvas.restore();
@@ -918,7 +1119,12 @@ class _NumerologyPainter extends CustomPainter {
     );
   }
 
-  void _drawInnerDigits(Canvas canvas, double s, Offset sphereCenter, double pulse) {
+  void _drawInnerDigits(
+    Canvas canvas,
+    double s,
+    Offset sphereCenter,
+    double pulse,
+  ) {
     for (var i = 0; i < _innerDigits.length; i++) {
       final d = _innerDigits[i];
       final angle = d.angle + orbitAngle;
@@ -927,7 +1133,11 @@ class _NumerologyPainter extends CustomPainter {
         sphereCenter.dx + r * math.cos(angle),
         sphereCenter.dy + r * math.sin(angle),
       );
-      final digitRect = Rect.fromCenter(center: Offset.zero, width: d.size * s, height: d.size * 1.2 * s);
+      final digitRect = Rect.fromCenter(
+        center: Offset.zero,
+        width: d.size * s,
+        height: d.size * 1.2 * s,
+      );
       final tp = TextPainter(
         text: TextSpan(
           text: d.text,
@@ -957,7 +1167,12 @@ class _NumerologyPainter extends CustomPainter {
     }
   }
 
-  void _drawNumberFive(Canvas canvas, double s, Offset sphereCenter, double glow) {
+  void _drawNumberFive(
+    Canvas canvas,
+    double s,
+    Offset sphereCenter,
+    double glow,
+  ) {
     final tp = TextPainter(
       text: TextSpan(
         text: '5',
@@ -986,15 +1201,33 @@ class _NumerologyPainter extends CustomPainter {
     canvas.restore();
   }
 
-  void _drawOrbitalRing(Canvas canvas, double s, Offset sphereCenter, {required bool backHalf}) {
-    final ringCenter = Offset(sphereCenter.dx - 1.5 * s, sphereCenter.dy + 4.5 * s);
+  void _drawOrbitalRing(
+    Canvas canvas,
+    double s,
+    Offset sphereCenter, {
+    required bool backHalf,
+  }) {
+    final ringCenter = Offset(
+      sphereCenter.dx - 1.5 * s,
+      sphereCenter.dy + 4.5 * s,
+    );
     final rx = 67.5 * s;
     final ry = 17.2 * s;
-    final ovalRect = Rect.fromCenter(center: Offset.zero, width: rx * 2, height: ry * 2);
+    final ovalRect = Rect.fromCenter(
+      center: Offset.zero,
+      width: rx * 2,
+      height: ry * 2,
+    );
 
     final startColorAngle = ringHighlightAngle;
-    final gradBegin = Alignment(-0.75 * math.cos(startColorAngle) - 0.3 * math.sin(startColorAngle), 0.75 * math.cos(startColorAngle));
-    final gradEnd = Alignment(0.75 * math.cos(startColorAngle) + 0.3 * math.sin(startColorAngle), -0.75 * math.cos(startColorAngle));
+    final gradBegin = Alignment(
+      -0.75 * math.cos(startColorAngle) - 0.3 * math.sin(startColorAngle),
+      0.75 * math.cos(startColorAngle),
+    );
+    final gradEnd = Alignment(
+      0.75 * math.cos(startColorAngle) + 0.3 * math.sin(startColorAngle),
+      -0.75 * math.cos(startColorAngle),
+    );
 
     final paint = Paint()
       ..style = PaintingStyle.stroke
@@ -1042,13 +1275,17 @@ class _JournalCard extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               Navigator.of(context).pushReplacement(
-                PageRouteBuilder(pageBuilder: (_, _, _) => const JournalPage(), transitionDuration: Duration.zero, reverseTransitionDuration: Duration.zero),
+                PageRouteBuilder(
+                  pageBuilder: (_, _, _) => const JournalPage(),
+                  transitionDuration: Duration.zero,
+                  reverseTransitionDuration: Duration.zero,
+                ),
               );
             },
-            child: SvgPicture.asset(
-              'assets/images/journal_image.svg',
-              fit: BoxFit.contain,
-            ),
+            // child: SvgPicture.asset(
+            //   'assets/images/journal_image.svg',
+            //   fit: BoxFit.contain,
+            // ),
             // Image.asset(
             //   'assets/images/journalbook.png',
             //   width: width,
@@ -1100,7 +1337,14 @@ class _ConcentricDials extends StatelessWidget {
   final int minutes;
   final int seconds;
 
-  const _ConcentricDials({required this.years, required this.months, required this.days, required this.hours, required this.minutes, required this.seconds});
+  const _ConcentricDials({
+    required this.years,
+    required this.months,
+    required this.days,
+    required this.hours,
+    required this.minutes,
+    required this.seconds,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1222,7 +1466,11 @@ class _DialPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final centerDisk = tracks.last;
-    canvas.drawCircle(center, centerDisk.inner, Paint()..color = centerDisk.color);
+    canvas.drawCircle(
+      center,
+      centerDisk.inner,
+      Paint()..color = centerDisk.color,
+    );
 
     for (final track in tracks) {
       final ring = Path.combine(
@@ -1266,7 +1514,9 @@ class _DialPainter extends CustomPainter {
             fontFamily: 'Outfit',
             fontSize: focused ? track.activeSize : track.sideSize,
             fontWeight: focused ? FontWeight.w800 : FontWeight.w600,
-            color: const Color(0xFF181B1C).withValues(alpha: focused ? 1 : 0.38),
+            color: const Color(
+              0xFF181B1C,
+            ).withValues(alpha: focused ? 1 : 0.38),
             letterSpacing: -0.4,
           ),
         ),
@@ -1285,17 +1535,27 @@ class _DialPainter extends CustomPainter {
     final labelY = size.height - 8;
     final dy = labelY - center.dy;
     final r = track.mid;
-    final labelX = r * r > dy * dy ? center.dx - math.sqrt(r * r - dy * dy) : center.dx - r;
+    final labelX = r * r > dy * dy
+        ? center.dx - math.sqrt(r * r - dy * dy)
+        : center.dx - r;
 
     final painter = TextPainter(
       text: TextSpan(
         text: track.label,
-        style: TextStyle(fontFamily: 'Outfit', fontSize: track.labelSize, fontWeight: FontWeight.w700, color: const Color(0xFF1E282A)),
+        style: TextStyle(
+          fontFamily: 'Outfit',
+          fontSize: track.labelSize,
+          fontWeight: FontWeight.w700,
+          color: const Color(0xFF1E282A),
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
 
-    painter.paint(canvas, Offset(labelX - painter.width / 2, labelY - painter.height / 2));
+    painter.paint(
+      canvas,
+      Offset(labelX - painter.width / 2, labelY - painter.height / 2),
+    );
   }
 
   @override
