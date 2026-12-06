@@ -1089,12 +1089,16 @@ class _JournalCard extends StatelessWidget {
                 PageRouteBuilder(pageBuilder: (_, _, _) => const JournalPage(), transitionDuration: Duration.zero, reverseTransitionDuration: Duration.zero),
               );
             },
-            child: Image.asset(
-              'assets/images/journalbook.png',
-              width: width,
+            child: SvgPicture.asset(
+              'assets/images/journal_image.svg',
               fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => const SizedBox(height: 180, child: Center(child: Text("SANIYA'S JOURNAL"))),
             ),
+            // Image.asset(
+            //   'assets/images/journalbook.png',
+            //   width: width,
+            //   fit: BoxFit.contain,
+            //   errorBuilder: (_, _, _) => const SizedBox(height: 180, child: Center(child: Text("SANIYA'S JOURNAL"))),
+            // ),
           ),
         );
       },
