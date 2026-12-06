@@ -110,8 +110,8 @@ class _JournalPageState extends State<JournalPage> {
                 ),
                 const SizedBox(height: 18),
                 Center(
-                  child: Image.asset(
-                    'assets/images/journalbook.png',
+                  child: SvgPicture.asset(
+                    'assets/images/journal_image.svg',
                     fit: BoxFit.contain,
                   ),
                 ),
