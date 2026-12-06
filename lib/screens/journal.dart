@@ -1,4 +1,7 @@
+// ignore_for_file: unused_element
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
 
 class JournalPage extends StatefulWidget {
@@ -9,57 +12,58 @@ class JournalPage extends StatefulWidget {
 }
 
 class _JournalPageState extends State<JournalPage> {
-  static const _months = ['Sep', 'Oct', 'Nov'];
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
   String _month = 'Oct';
+  late final PageController _monthPage = PageController(
+    viewportFraction: 1 / 3,
+    initialPage: _months.indexOf(_month),
+  );
+
+  @override
+  void dispose() {
+    _monthPage.dispose();
+    super.dispose();
+  }
 
   final List<_Entry> _entries = [
-    const _Entry('12', 'Aug', 'Mon', '06:30 PM', 'A Day To Remember', 'Today felt like a good day to slow down. I finally made time for something I had....'),
-    const _Entry('10', 'Aug', 'Mon', '06:30 PM', 'A Thought To Keep', "I'm learning to trust my own pace and enjoy the journey...."),
-    const _Entry('9', 'Aug', 'Mon', '06:30 PM', 'Something I Realized', 'Small steps can still move me closer to where I want to be....'),
+    const _Entry(
+      '12',
+      'Aug',
+      'Mon',
+      '06:30 PM',
+      'A Day To Remember',
+      'Today felt like a good day to slow down. I finally made time for something I had....',
+    ),
+    const _Entry(
+      '10',
+      'Aug',
+      'Mon',
+      '06:30 PM',
+      'A Thought To Keep',
+      "I'm learning to trust my own pace and enjoy the journey....",
+    ),
+    const _Entry(
+      '9',
+      'Aug',
+      'Mon',
+      '06:30 PM',
+      'Something I Realized',
+      'Small steps can still move me closer to where I want to be....',
+    ),
   ];
-
-  Future<void> _addEntry() async {
-    final title = TextEditingController();
-    final body = TextEditingController();
-    final saved = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (context) {
-        return Padding(
-          padding: EdgeInsets.fromLTRB(24, 16, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('New Entry', style: TextStyle(fontFamily: 'Outfit', fontSize: 20, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
-              const SizedBox(height: 14),
-              TextField(controller: title, style: _fieldStyle, decoration: const InputDecoration(hintText: 'Title', hintStyle: _hintStyle)),
-              const SizedBox(height: 10),
-              TextField(controller: body, minLines: 3, maxLines: 5, style: _fieldStyle, decoration: const InputDecoration(hintText: 'Write what you felt today', hintStyle: _hintStyle)),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: const Color(0xFF14474D)),
-                  onPressed: () => Navigator.pop(context, title.text.trim().isNotEmpty),
-                  child: const Text('Save'),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-    if (saved == true && mounted) {
-      setState(() {
-        _entries.insert(0, _Entry('6', 'Dec', 'Sun', '09:41 AM', title.text.trim(), body.text.trim().isEmpty ? 'A new note.' : body.text.trim()));
-      });
-    }
-    title.dispose();
-    body.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +71,9 @@ class _JournalPageState extends State<JournalPage> {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          const Positioned.fill(child: CustomPaint(painter: _PageGlowPainter())),
+          const Positioned.fill(
+            child: CustomPaint(painter: _PageGlowPainter()),
+          ),
           SafeArea(
             bottom: false,
             child: ListView(
@@ -79,30 +85,60 @@ class _JournalPageState extends State<JournalPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Your Journal', style: TextStyle(fontFamily: 'Outfit', fontSize: 24, fontWeight: FontWeight.w700, color: Color(0xFF111827), letterSpacing: -0.3)),
+                      Text(
+                        'Your Journal',
+                        style: TextStyle(
+                          fontFamily: 'Geist',
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF111827),
+                          letterSpacing: -0.3,
+                        ),
+                      ),
                       SizedBox(height: 3),
-                      Text('A Space To Be You', style: TextStyle(fontFamily: 'Outfit', fontSize: 14, color: Color(0xFF64748B))),
+                      Text(
+                        'A Space To Be You',
+                        style: TextStyle(
+                          fontFamily: 'Satoshi',
+                          fontWeight: FontWeight.w400,
+                          fontSize: 16,
+                          color: Color(0xFF111827),
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 18),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 28),
-                  child: _JournalBook(),
+                Center(
+                  child: Image.asset(
+                    'assets/images/journalbook.png',
+                    fit: BoxFit.contain,
+                  ),
                 ),
                 const SizedBox(height: 22),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    for (final month in _months) ...[
-                      _MonthChip(
-                        label: month,
-                        selected: month == _month,
-                        onTap: () => setState(() => _month = month),
-                      ),
-                      if (month != _months.last) const SizedBox(width: 10),
-                    ],
-                  ],
+                SizedBox(
+                  height: 44,
+                  child: PageView.builder(
+                    controller: _monthPage,
+                    itemCount: _months.length,
+                    onPageChanged: (index) => setState(() => _month = _months[index]),
+                    itemBuilder: (context, index) {
+                      final month = _months[index];
+                      return Center(
+                        child: _MonthChip(
+                          label: month,
+                          selected: month == _month,
+                          onTap: () {
+                            _monthPage.animateToPage(
+                              index,
+                              duration: const Duration(milliseconds: 250),
+                              curve: Curves.easeOut,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ),
                 ),
                 const SizedBox(height: 18),
                 const _StarDivider(),
@@ -110,13 +146,27 @@ class _JournalPageState extends State<JournalPage> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Row(
-                    children: [
-                      const Expanded(
-                        child: Text('Recent Entries', style: TextStyle(fontFamily: 'Outfit', fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+                    children: const [
+                      Expanded(
+                        child: Text(
+                          'Recent Entries',
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF111827),
+                            letterSpacing: -0.3,
+                          ),
+                        ),
                       ),
-                      GestureDetector(
-                        onTap: _addEntry,
-                        child: const Text('+ Add Entry', style: TextStyle(fontFamily: 'Outfit', fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF1B7584))),
+                      Text(
+                        '+ Add Entry',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF1D7E90),
+                        ),
                       ),
                     ],
                   ),
@@ -125,7 +175,9 @@ class _JournalPageState extends State<JournalPage> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Column(
-                    children: [for (final entry in _entries) _EntryCard(entry: entry)],
+                    children: [
+                      for (final entry in _entries) _EntryCard(entry: entry),
+                    ],
                   ),
                 ),
               ],
@@ -138,8 +190,11 @@ class _JournalPageState extends State<JournalPage> {
   }
 }
 
-const _fieldStyle = TextStyle(fontFamily: 'Outfit', fontSize: 15, color: Color(0xFF111827));
-const _hintStyle = TextStyle(fontFamily: 'Outfit', fontSize: 14, color: Color(0xFF94A3B8));
+const _hintStyle = TextStyle(
+  fontFamily: 'Outfit',
+  fontSize: 14,
+  color: Color(0xFF94A3B8),
+);
 
 class _Entry {
   final String day;
@@ -149,42 +204,14 @@ class _Entry {
   final String title;
   final String body;
 
-  const _Entry(this.day, this.month, this.weekday, this.time, this.title, this.body);
-}
-
-class _JournalBook extends StatelessWidget {
-  const _JournalBook();
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = (constraints.maxWidth * 0.92).clamp(260.0, 340.0);
-        final height = width * (418 / 363);
-        return Center(
-          child: Container(
-            width: width,
-            height: height,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
-              boxShadow: [
-                BoxShadow(color: Colors.black.withValues(alpha: 0.14), blurRadius: 26, offset: const Offset(3, 10)),
-              ],
-            ),
-            child: Image.asset(
-              'assets/images/journalbook.png',
-              fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: const Color(0xFF13454E), borderRadius: BorderRadius.circular(22)),
-                child: const Text("SANIYA'S JOURNAL", style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
+  const _Entry(
+    this.day,
+    this.month,
+    this.weekday,
+    this.time,
+    this.title,
+    this.body,
+  );
 }
 
 class _MonthChip extends StatelessWidget {
@@ -192,7 +219,11 @@ class _MonthChip extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const _MonthChip({required this.label, required this.selected, required this.onTap});
+  const _MonthChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -200,13 +231,22 @@ class _MonthChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 45, vertical: 10),
         decoration: BoxDecoration(
           color: selected ? const Color(0xFF14474D) : Colors.white,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: selected ? const Color(0xFF14474D) : const Color(0xFFE2E8F0), width: 1.2),
+          border: Border.all(
+            color: selected ? const Color(0xFF14474D) : const Color(0xFFE2E8F0),
+            width: 1.2,
+          ),
           boxShadow: selected
-              ? [BoxShadow(color: const Color(0xFF14474D).withValues(alpha: 0.25), blurRadius: 10, offset: const Offset(0, 3))]
+              ? [
+                  BoxShadow(
+                    color: const Color(0xFF14474D).withValues(alpha: 0.25),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
+                  ),
+                ]
               : null,
         ),
         child: Text(
@@ -231,43 +271,103 @@ class _EntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.fromLTRB(14, 16, 10, 16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFFFFFF), Color(0xFFF1F8F8)]),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2EEF0), width: 1.2),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 8, offset: const Offset(0, 2))],
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFFFFF), Color(0xFFF3FAFB)],
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFE3EEF0)),
       ),
       child: Row(
         children: [
           SizedBox(
-            width: 44,
+            width: 58,
             child: Column(
               children: [
-                Text(entry.day, style: const TextStyle(fontFamily: 'Outfit', fontSize: 24, fontWeight: FontWeight.w600, color: Color(0xFF268C96), height: 1)),
+                Text(
+                  entry.day,
+                  style: const TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 32,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF298EA0),
+                    height: 1,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(entry.month, style: const TextStyle(fontFamily: 'Outfit', fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF111827), height: 1.1)),
-                Text(entry.weekday, style: const TextStyle(fontFamily: 'Outfit', fontSize: 11, fontWeight: FontWeight.w500, color: Color(0xFF64748B))),
+                Text(
+                  entry.month,
+                  style: const TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF111827),
+                    height: 1,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  entry.weekday,
+                  style: const TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF4C4C4C),
+                  ),
+                ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          Container(width: 1, height: 52, color: const Color(0xFFE2E8F0)),
+          const SizedBox(width: 10),
+          Container(width: 1, height: 72, color: const Color(0xFFE6ECEE)),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(entry.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontFamily: 'Outfit', fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
-                const SizedBox(height: 3),
-                Text(entry.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontFamily: 'Outfit', fontSize: 12, color: Color(0xFF64748B), height: 1.35)),
-                const SizedBox(height: 6),
-                Text(entry.time, style: const TextStyle(fontFamily: 'Outfit', fontSize: 11, color: Color(0xFF94A3B8))),
+                Text(
+                  entry.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF111827),
+                    height: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  entry.body,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xFF6B7280),
+                    height: 1.35,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  entry.time,
+                  style: const TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 10,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xFF4C4C4C),
+                  ),
+                ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right_rounded, color: Color(0xFF334155), size: 20),
+          const Icon(Icons.chevron_right, color: Color.fromARGB(255, 0, 0, 0), size: 22),
         ],
       ),
     );
@@ -310,7 +410,11 @@ class _FadeLine extends StatelessWidget {
         gradient: LinearGradient(
           colors: flip
               ? const [Color(0xFF1E6C75), Color(0x221E6C75), Colors.transparent]
-              : const [Colors.transparent, Color(0x221E6C75), Color(0xFF1E6C75)],
+              : const [
+                  Colors.transparent,
+                  Color(0x221E6C75),
+                  Color(0xFF1E6C75),
+                ],
         ),
       ),
     );
@@ -322,7 +426,14 @@ class _Dot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(width: 3.5, height: 3.5, decoration: const BoxDecoration(color: Color(0xFF1E6C75), shape: BoxShape.circle));
+    return Container(
+      width: 3.5,
+      height: 3.5,
+      decoration: const BoxDecoration(
+        color: Color(0xFF1E6C75),
+        shape: BoxShape.circle,
+      ),
+    );
   }
 }
 
@@ -354,26 +465,20 @@ class _PageGlowPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
-    final top = Rect.fromLTWH(0, 0, size.width, size.height * 0.5);
-    canvas.drawRect(
-      top,
+
+    // Figma Ellipse 12: 662×662, left -94, top -269, blur 116.6.
+    final scale = size.width / 390;
+    final diameter = 662 * scale;
+    final rect = Rect.fromLTWH(-94 * scale, -269 * scale, diameter, diameter);
+    canvas.drawOval(
+      rect,
       Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(0.95, -0.9),
-          radius: 0.9,
-          colors: [Color(0xE6FBF4DC), Color(0x66FFFDF5), Color(0x00FFFFFF)],
-          stops: [0, 0.5, 1],
-        ).createShader(top),
-    );
-    canvas.drawRect(
-      top,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.9, -0.85),
-          radius: 0.85,
-          colors: [Color(0xD9D9EAE9), Color(0x59EDF6F5), Color(0x00FFFFFF)],
-          stops: [0, 0.45, 1],
-        ).createShader(top),
+        ..shader = const LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: [Color(0xFFFEF2C2), Color(0xFFD4E8EC), Color(0xFFE9F3F5)],
+        ).createShader(rect)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 58),
     );
   }
 
