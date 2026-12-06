@@ -143,8 +143,9 @@ class _Header extends StatelessWidget {
                   'Good Evening,',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13,
-                    color: Color(0xFFA0C4C9),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xFFFEFDF8),
                   ),
                 ),
                 SizedBox(height: 2),
@@ -152,20 +153,20 @@ class _Header extends StatelessWidget {
                   'Saniya',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 26,
+                    fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: Color(0xFFE6E6E6),
                     height: 1.15,
                   ),
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Air • Mutable • Mercury',
+                  'Air  •  Mutable  •  Mercury',
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF87B7BD),
+                    color: Color(0xFFAEF2FF),
                   ),
                 ),
               ],
@@ -294,8 +295,8 @@ class _HomeSheet extends StatelessWidget {
 
 const _sectionStyle = TextStyle(
   fontFamily: 'Outfit',
-  fontSize: 13,
-  fontWeight: FontWeight.w700,
+  fontSize: 16,
+  fontWeight: FontWeight.w600,
   color: Color(0xFF8E989A),
   letterSpacing: 0.6,
 );
