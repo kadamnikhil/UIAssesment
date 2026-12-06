@@ -86,7 +86,7 @@ class _HomePageState extends State<HomePage> {
                           top: 10,
                           left: 0,
                           right: 10,
-                          child: _Header(onProfileTap: () => _showProfile(context), onNotificationTap: () => _showAlerts(context)),
+                          child: _Header(onProfileTap: () => {}, onNotificationTap: () => {}),
                         ),
                       ],
                     ),
@@ -102,52 +102,8 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  void _showProfile(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('Saniya', style: TextStyle(fontWeight: FontWeight.w700)),
-        content: const Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Element: Air'),
-            SizedBox(height: 6),
-            Text('Modality: Mutable'),
-            SizedBox(height: 6),
-            Text('Ruling Planet: Mercury'),
-            SizedBox(height: 6),
-            Text('Sign: Gemini'),
-          ],
-        ),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close'))],
-      ),
-    );
-  }
-
-  void _showAlerts(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (ctx) => const Padding(
-        padding: EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Cosmic Alerts', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(height: 14),
-            Text('Mercury Transit Active'),
-            Text('Enhanced mental clarity and cosmic alignment.'),
-            SizedBox(height: 10),
-            Text('Life Milestone Approaching'),
-            Text('22 Years, 10 Months cycle begins in 10 days.'),
-          ],
-        ),
-      ),
-    );
-  }
+   
+ 
 }
 
 class _Header extends StatelessWidget {
