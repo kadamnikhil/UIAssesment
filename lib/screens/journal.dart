@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
+import 'package:ui_assessment/widgets/star_divider.dart';
 
 class JournalPage extends StatefulWidget {
   const JournalPage({super.key});
@@ -72,7 +73,9 @@ class _JournalPageState extends State<JournalPage> {
       body: Stack(
         children: [
           const Positioned.fill(
-            child: CustomPaint(painter: _PageGlowPainter()),
+            child: RepaintBoundary(
+              child: CustomPaint(painter: _PageGlowPainter()),
+            ),
           ),
           SafeArea(
             bottom: false,
@@ -110,9 +113,11 @@ class _JournalPageState extends State<JournalPage> {
                 ),
                 const SizedBox(height: 18),
                 Center(
-                  child: SvgPicture.asset(
-                    'assets/images/journal_image.svg',
-                    fit: BoxFit.contain,
+                  child: RepaintBoundary(
+                    child: SvgPicture.asset(
+                      'assets/images/journal_image.svg',
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 22),
@@ -141,7 +146,7 @@ class _JournalPageState extends State<JournalPage> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                const _StarDivider(),
+                const StarDivider(),
                 const SizedBox(height: 18),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -374,91 +379,6 @@ class _EntryCard extends StatelessWidget {
   }
 }
 
-class _StarDivider extends StatelessWidget {
-  const _StarDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _FadeLine(flip: false),
-        SizedBox(width: 8),
-        _Dot(),
-        SizedBox(width: 8),
-        CustomPaint(size: Size(13, 13), painter: _StarPainter()),
-        SizedBox(width: 8),
-        _Dot(),
-        SizedBox(width: 8),
-        _FadeLine(flip: true),
-      ],
-    );
-  }
-}
-
-class _FadeLine extends StatelessWidget {
-  final bool flip;
-
-  const _FadeLine({required this.flip});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 76,
-      height: 1.2,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: flip
-              ? const [Color(0xFF1E6C75), Color(0x221E6C75), Colors.transparent]
-              : const [
-                  Colors.transparent,
-                  Color(0x221E6C75),
-                  Color(0xFF1E6C75),
-                ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 3.5,
-      height: 3.5,
-      decoration: const BoxDecoration(
-        color: Color(0xFF1E6C75),
-        shape: BoxShape.circle,
-      ),
-    );
-  }
-}
-
-class _StarPainter extends CustomPainter {
-  const _StarPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF1E6C75);
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final path = Path()
-      ..moveTo(cx, 0)
-      ..quadraticBezierTo(cx, cy, size.width, cy)
-      ..quadraticBezierTo(cx, cy, cx, size.height)
-      ..quadraticBezierTo(cx, cy, 0, cy)
-      ..quadraticBezierTo(cx, cy, cx, 0)
-      ..close();
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
 class _PageGlowPainter extends CustomPainter {
   const _PageGlowPainter();
 
@@ -466,19 +386,26 @@ class _PageGlowPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
 
-    // Figma Ellipse 12: 662×662, left -94, top -269, blur 116.6.
-    final scale = size.width / 390;
-    final diameter = 662 * scale;
-    final rect = Rect.fromLTWH(-94 * scale, -269 * scale, diameter, diameter);
-    canvas.drawOval(
-      rect,
+    final top = Rect.fromLTWH(0, 0, size.width, size.height * 0.45);
+    canvas.drawRect(
+      top,
       Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [Color(0xFFFEF2C2), Color(0xFFD4E8EC), Color(0xFFE9F3F5)],
-        ).createShader(rect)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 58),
+        ..shader = const RadialGradient(
+          center: Alignment(0.85, -0.85),
+          radius: 1.0,
+          colors: [Color(0xD9FEF2C2), Color(0x66D4E8EC), Color(0x00FFFFFF)],
+          stops: [0, 0.55, 1],
+        ).createShader(top),
+    );
+    canvas.drawRect(
+      top,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(-0.8, -0.7),
+          radius: 0.95,
+          colors: [Color(0xCCD4E8EC), Color(0x55E9F3F5), Color(0x00FFFFFF)],
+          stops: [0, 0.5, 1],
+        ).createShader(top),
     );
   }
 
