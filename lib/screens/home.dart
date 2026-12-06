@@ -223,8 +223,6 @@ class _HomeSheet extends StatelessWidget {
           const SizedBox(height: 12),
           setGoalWidget(),
           const SizedBox(height: 28),
-          const Text("TODAY'S HOROSCOPE", style: _sectionStyle),
-          const SizedBox(height: 18),
           geminiWidget(),
           const SizedBox(height: 28),
           const Text("TODAY'S NUMEROLOGY", style: _sectionStyle),
@@ -245,7 +243,42 @@ class _HomeSheet extends StatelessWidget {
   }
 
   Widget geminiWidget() {
-    return SvgPicture.asset("assets/images/gemini_background.svg");
+    return Stack(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 30),
+          child: Stack(
+            children: [
+              Image.asset("assets/images/gemini_background_image.png"),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(19, 17, 80, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Gemini",
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      "13 August 2026",
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.43)),
+                    ),
+                    SizedBox(height: 14),
+                    Text(
+                      "Your natural curiosity is your strength today. Stay open to new ideas, but give yourself time to focus before making decisions.",
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        Positioned(top: 0, right: 25, child: SvgPicture.asset("assets/images/gemini_sign.svg")),
+        Positioned(top: 0, left: 0, child: Text("TODAY'S HOROSCOPE", style: _sectionStyle)),
+      ],
+    );
   }
 }
 
