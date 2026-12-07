@@ -7,6 +7,10 @@ class AppColors {
   static const Color backgroundTop = Color(0xFF0F3A41);
   static const Color backgroundMid = Color(0xFF13454E);
   static const Color backgroundBottom = Color(0xFF0A262C);
+  static const Color insightsMint = Color(0xFFDDE9E4);
+  static const Color insightsSage = Color(0xFFE7EEDC);
+  static const Color insightsCream = Color(0xFFF6F1D8);
+  static const Color insightsRing = Color(0xFFC9D6C8);
 
   // Text
   static const Color textPrimary = Color(0xFF111827);

@@ -115,6 +115,28 @@ class _InsightsPageState extends State<InsightsPage> {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
+          Positioned(
+            top: 0,
+            right: 0,
+            left: 0,
+            height: MediaQuery.sizeOf(context).height * 0.58,
+            child: const IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment.topRight,
+                    radius: 1.25,
+                    colors: [
+                      Color(0xFFD4E8EC),
+                      Color(0xFFD4E8EC),
+                      Color.fromARGB(255, 238, 231, 204),
+                      Color.fromARGB(255, 255, 255, 255),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
           SafeArea(
             bottom: false,
             child: ListView(
@@ -347,6 +369,7 @@ class _Chart extends StatelessWidget {
     const chip = 16.0;
 
     return Center(
+      
       child: SizedBox(
         width: chartSize,
         height: 335,

@@ -73,7 +73,22 @@ class _JournalPageState extends State<JournalPage> {
       body: Stack(
         children: [
           const Positioned.fill(
-            child: CustomPaint(painter: _PageGlowPainter()),
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment.topRight,
+                    radius: 1.25,
+                    colors: [
+                      Color.fromARGB(255, 238, 231, 204),
+                      Color(0xFFD4E8EC),
+                      Color.fromARGB(255, 255, 255, 255),
+                      Color.fromARGB(255, 255, 255, 255),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
           SafeArea(
             bottom: false,
@@ -110,12 +125,6 @@ class _JournalPageState extends State<JournalPage> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                // Center(
-                //   child: SvgPicture.asset(
-                //     'assets/images/journal_image.svg',
-                //     fit: BoxFit.contain,
-                //   ),
-                // ),
                 Center(
                   child: Image.asset(
                     'assets/images/journalbook.png',
@@ -128,7 +137,8 @@ class _JournalPageState extends State<JournalPage> {
                   child: PageView.builder(
                     controller: _monthPage,
                     itemCount: _months.length,
-                    onPageChanged: (index) => setState(() => _month = _months[index]),
+                    onPageChanged: (index) =>
+                        setState(() => _month = _months[index]),
                     itemBuilder: (context, index) {
                       final month = _months[index];
                       return Center(
@@ -374,7 +384,11 @@ class _EntryCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: Color.fromARGB(255, 0, 0, 0), size: 22),
+          const Icon(
+            Icons.chevron_right,
+            color: Color.fromARGB(255, 0, 0, 0),
+            size: 22,
+          ),
         ],
       ),
     );
@@ -417,11 +431,7 @@ class _FadeLine extends StatelessWidget {
         gradient: LinearGradient(
           colors: flip
               ? const [AppColors.teal, Color(0x221E6C75), Colors.transparent]
-              : const [
-                  Colors.transparent,
-                  Color(0x221E6C75),
-                  AppColors.teal,
-                ],
+              : const [Colors.transparent, Color(0x221E6C75), AppColors.teal],
         ),
       ),
     );
@@ -460,33 +470,6 @@ class _StarPainter extends CustomPainter {
       ..quadraticBezierTo(cx, cy, cx, 0)
       ..close();
     canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _PageGlowPainter extends CustomPainter {
-  const _PageGlowPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
-
-    // Figma Ellipse 12: 662×662, left -94, top -269, blur 116.6.
-    final scale = size.width / 390;
-    final diameter = 662 * scale;
-    final rect = Rect.fromLTWH(-94 * scale, -269 * scale, diameter, diameter);
-    canvas.drawOval(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [AppColors.ringMonths, AppColors.glowMid, AppColors.glowEnd],
-        ).createShader(rect)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 58),
-    );
   }
 
   @override
