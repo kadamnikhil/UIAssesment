@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
+import 'package:ui_assessment/constants/colors.dart';
 
 class JournalPage extends StatefulWidget {
   const JournalPage({super.key});
@@ -91,7 +92,7 @@ class _JournalPageState extends State<JournalPage> {
                           fontFamily: 'Geist',
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF111827),
+                          color: AppColors.textPrimary,
                           letterSpacing: -0.3,
                         ),
                       ),
@@ -102,7 +103,7 @@ class _JournalPageState extends State<JournalPage> {
                           fontFamily: 'Satoshi',
                           fontWeight: FontWeight.w400,
                           fontSize: 16,
-                          color: Color(0xFF111827),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -160,7 +161,7 @@ class _JournalPageState extends State<JournalPage> {
                             fontFamily: 'Outfit',
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF111827),
+                            color: AppColors.textPrimary,
                             letterSpacing: -0.3,
                           ),
                         ),
@@ -171,7 +172,7 @@ class _JournalPageState extends State<JournalPage> {
                           fontFamily: 'Outfit',
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF1D7E90),
+                          color: AppColors.tealLink,
                         ),
                       ),
                     ],
@@ -199,7 +200,7 @@ class _JournalPageState extends State<JournalPage> {
 const _hintStyle = TextStyle(
   fontFamily: 'Outfit',
   fontSize: 14,
-  color: Color(0xFF94A3B8),
+  color: AppColors.textHint,
 );
 
 class _Entry {
@@ -239,16 +240,16 @@ class _MonthChip extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 45, vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF14474D) : Colors.white,
+          color: selected ? AppColors.tealDeep : Colors.white,
           borderRadius: BorderRadius.circular(22),
           border: Border.all(
-            color: selected ? const Color(0xFF14474D) : const Color(0xFFE2E8F0),
+            color: selected ? AppColors.tealDeep : AppColors.border,
             width: 1.2,
           ),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF14474D).withValues(alpha: 0.25),
+                    color: AppColors.tealDeep.withValues(alpha: 0.25),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -261,7 +262,7 @@ class _MonthChip extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 14,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-            color: selected ? Colors.white : const Color(0xFF1E293B),
+            color: selected ? Colors.white : AppColors.textSlate,
           ),
         ),
       ),
@@ -283,10 +284,10 @@ class _EntryCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFFFFF), Color(0xFFF3FAFB)],
+          colors: [Color(0xFFFFFFFF), AppColors.journalCard],
         ),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE3EEF0)),
+        border: Border.all(color: AppColors.borderMint),
       ),
       child: Row(
         children: [
@@ -300,7 +301,7 @@ class _EntryCard extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF298EA0),
+                    color: AppColors.tealDate,
                     height: 1,
                   ),
                 ),
@@ -311,7 +312,7 @@ class _EntryCard extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF111827),
+                    color: AppColors.textPrimary,
                     height: 1,
                   ),
                 ),
@@ -322,14 +323,14 @@ class _EntryCard extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF4C4C4C),
+                    color: AppColors.textCharcoal,
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(width: 10),
-          Container(width: 1, height: 72, color: const Color(0xFFE6ECEE)),
+          Container(width: 1, height: 72, color: AppColors.divider),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -343,7 +344,7 @@ class _EntryCard extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF111827),
+                    color: AppColors.textPrimary,
                     height: 1.2,
                   ),
                 ),
@@ -356,7 +357,7 @@ class _EntryCard extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xFF6B7280),
+                    color: AppColors.textSecondary,
                     height: 1.35,
                   ),
                 ),
@@ -367,7 +368,7 @@ class _EntryCard extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 10,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xFF4C4C4C),
+                    color: AppColors.textCharcoal,
                   ),
                 ),
               ],
@@ -415,11 +416,11 @@ class _FadeLine extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: flip
-              ? const [Color(0xFF1E6C75), Color(0x221E6C75), Colors.transparent]
+              ? const [AppColors.teal, Color(0x221E6C75), Colors.transparent]
               : const [
                   Colors.transparent,
                   Color(0x221E6C75),
-                  Color(0xFF1E6C75),
+                  AppColors.teal,
                 ],
         ),
       ),
@@ -436,7 +437,7 @@ class _Dot extends StatelessWidget {
       width: 3.5,
       height: 3.5,
       decoration: const BoxDecoration(
-        color: Color(0xFF1E6C75),
+        color: AppColors.teal,
         shape: BoxShape.circle,
       ),
     );
@@ -448,7 +449,7 @@ class _StarPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFF1E6C75);
+    final paint = Paint()..color = AppColors.teal;
     final cx = size.width / 2;
     final cy = size.height / 2;
     final path = Path()
@@ -482,7 +483,7 @@ class _PageGlowPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
-          colors: [Color(0xFFFEF2C2), Color(0xFFD4E8EC), Color(0xFFE9F3F5)],
+          colors: [AppColors.ringMonths, AppColors.glowMid, AppColors.glowEnd],
         ).createShader(rect)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 58),
     );

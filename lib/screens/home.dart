@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
 import 'package:ui_assessment/screens/journal.dart';
+import 'package:ui_assessment/constants/colors.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -60,7 +61,7 @@ class _HomePageState extends State<HomePage> {
     final screenHeight = MediaQuery.sizeOf(context).height;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F3A41),
+      backgroundColor: AppColors.backgroundTop,
       body: SingleChildScrollView(
         physics: const ClampingScrollPhysics(),
         child: Column(
@@ -145,7 +146,7 @@ class _Header extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xFFFEFDF8),
+                    color: AppColors.greeting,
                   ),
                 ),
                 SizedBox(height: 2),
@@ -155,7 +156,7 @@ class _Header extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFE6E6E6),
+                    color: AppColors.greetingMuted,
                     height: 1.15,
                   ),
                 ),
@@ -166,7 +167,7 @@ class _Header extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFFAEF2FF),
+                    color: AppColors.greetingAccent,
                   ),
                 ),
               ],
@@ -190,7 +191,7 @@ class _Header extends StatelessWidget {
           color: Colors.white,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, size: 22, color: const Color(0xFF13444C)),
+        child: Icon(icon, size: 22, color: AppColors.iconOnLight),
       ),
     );
   }
@@ -297,7 +298,7 @@ const _sectionStyle = TextStyle(
   fontFamily: 'Outfit',
   fontSize: 16,
   fontWeight: FontWeight.w600,
-  color: Color(0xFF8E989A),
+  color: AppColors.sectionLabel,
   letterSpacing: 0.6,
 );
 
@@ -315,7 +316,7 @@ class _GoalCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             gradient: const LinearGradient(
-              colors: [Color(0xFFEAF4F5), Color(0xFFD8EDF0)],
+              colors: [AppColors.goalStart, AppColors.goalEnd],
             ),
           ),
           child: ClipRRect(
@@ -386,7 +387,7 @@ class _GoalCard extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 20 * scale,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ),
@@ -398,7 +399,7 @@ class _GoalCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 13.5 * scale,
-                      color: const Color(0xFF374151),
+                      color: AppColors.textBody,
                       height: 1.25,
                     ),
                   ),
@@ -478,7 +479,7 @@ void _createGoal(BuildContext context) {
                 fontFamily: 'Outfit',
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF111827),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 14),
@@ -486,7 +487,7 @@ void _createGoal(BuildContext context) {
               controller: title,
               style: const TextStyle(
                 fontFamily: 'Outfit',
-                color: Color(0xFF111827),
+                color: AppColors.textPrimary,
               ),
               decoration: const InputDecoration(
                 hintText: 'What do you want to focus on?',
@@ -497,7 +498,7 @@ void _createGoal(BuildContext context) {
               width: double.infinity,
               child: FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF14474D),
+                  backgroundColor: AppColors.tealDeep,
                 ),
                 onPressed: () => Navigator.pop(context),
                 child: const Text('Save'),
@@ -539,7 +540,7 @@ class _HoroscopeCard extends StatelessWidget {
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [Color(0xFF0F3A41), Color(0xFF0A262C)],
+                      colors: [AppColors.backgroundTop, AppColors.backgroundBottom],
                     ),
                   ),
                 ),
@@ -569,7 +570,7 @@ class _HoroscopeCard extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF7CA6AC),
+                          color: AppColors.dateMuted,
                         ),
                       ),
                       SizedBox(height: 12),
@@ -581,7 +582,7 @@ class _HoroscopeCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 13,
-                            color: Color(0xFFD4E8EB),
+                            color: AppColors.horoscopeBody,
                             height: 1.35,
                           ),
                         ),
@@ -597,14 +598,14 @@ class _HoroscopeCard extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF8BB5BB),
+                                color: AppColors.readMore,
                               ),
                             ),
                             SizedBox(width: 4),
                             Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 11,
-                              color: Color(0xFF8BB5BB),
+                              color: AppColors.readMore,
                             ),
                           ],
                         ),
@@ -787,7 +788,7 @@ class _NumerologyCardState extends State<_NumerologyCard>
                                   fontFamily: 'Outfit',
                                   fontSize: 16.5 * scale,
                                   fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF1C6370),
+                                  color: AppColors.numerologyTitle,
                                 ),
                               ),
                             ),
@@ -805,7 +806,7 @@ class _NumerologyCardState extends State<_NumerologyCard>
                                     fontFamily: 'Outfit',
                                     fontSize: 15 * scale,
                                     fontWeight: FontWeight.w600,
-                                    color: const Color(0xFF081C20),
+                                    color: AppColors.numerologyInk,
                                   ),
                                 ),
                                 SizedBox(height: 6 * scale),
@@ -815,7 +816,7 @@ class _NumerologyCardState extends State<_NumerologyCard>
                                     fontFamily: 'Outfit',
                                     fontSize: 13 * scale,
                                     fontWeight: FontWeight.w400,
-                                    color: const Color(0xFF595959),
+                                    color: AppColors.numerologyHint,
                                     height: 1.38,
                                   ),
                                 ),
@@ -928,7 +929,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFEF2C2), Colors.white],
+          colors: [AppColors.ringMonths, Colors.white],
         ).createShader(rect),
     );
 
@@ -968,7 +969,7 @@ class _NumerologyPainter extends CustomPainter {
       sphereRadius,
       Paint()
         ..shader = const RadialGradient(
-          colors: [Color(0xFF87DBEA), Color(0xFF1C6370)],
+          colors: [AppColors.numerologyGlow, AppColors.numerologyTitle],
         ).createShader(sphereRect),
     );
 
@@ -981,7 +982,7 @@ class _NumerologyPainter extends CustomPainter {
           ..shader = RadialGradient(
             colors: [
               Colors.white.withValues(alpha: 0.32 * glowIntensity),
-              const Color(0xFF87DBEA).withValues(alpha: 0.14 * glowIntensity),
+              AppColors.numerologyGlow.withValues(alpha: 0.14 * glowIntensity),
               Colors.transparent,
             ],
             stops: const [0.0, 0.55, 1.0],
@@ -1043,8 +1044,8 @@ class _NumerologyPainter extends CustomPainter {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      const Color(0xFF155662).withValues(alpha: alpha),
-                      const Color(0xFFE4FBFF).withValues(alpha: alpha),
+                      AppColors.numerologyRingDark.withValues(alpha: alpha),
+                      AppColors.numerologyRingLight.withValues(alpha: alpha),
                     ],
                   ).createShader(
                     Rect.fromLTWH(0, 0, d.size * s, d.size * 1.15 * s),
@@ -1079,7 +1080,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF207180), Color(0x7376A7AB), Color(0x00FFFCF0)],
+          colors: [AppColors.numerologyOrbit, Color(0x7376A7AB), Color(0x00FFFCF0)],
           stops: [0.0, 0.51, 0.96],
         ).createShader(Rect.fromLTWH(130 * s, 161.263 * s, 45 * s, 70.737 * s)),
     );
@@ -1097,7 +1098,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF207180), Color(0x965B7576), Color(0x00FFFBEE)],
+          colors: [AppColors.numerologyOrbit, Color(0x965B7576), Color(0x00FFFBEE)],
           stops: [0.03, 0.38, 1.0],
         ).createShader(Rect.fromLTWH(175 * s, 161.263 * s, 44 * s, 70.737 * s)),
     );
@@ -1115,7 +1116,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFBEDDE2), Color(0xFF398C9C)],
+          colors: [AppColors.numerologyBandStart, AppColors.numerologyBandEnd],
         ).createShader(Rect.fromLTWH(130 * s, 148 * s, 89 * s, 25.642 * s)),
     );
   }
@@ -1151,8 +1152,8 @@ class _NumerologyPainter extends CustomPainter {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  const Color(0xFF94CAD3).withValues(alpha: d.opacity),
-                  const Color(0xFF1E6572).withValues(alpha: d.opacity),
+                  AppColors.numerologyTick.withValues(alpha: d.opacity),
+                  AppColors.numerologyTickEnd.withValues(alpha: d.opacity),
                 ],
               ).createShader(digitRect),
           ),
@@ -1237,7 +1238,7 @@ class _NumerologyPainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: gradBegin,
         end: gradEnd,
-        colors: const [Color(0xFFFEF2C2), Color(0xFF277583)],
+        colors: const [AppColors.ringMonths, AppColors.numerologyBase],
       ).createShader(ovalRect);
 
     canvas.save();
@@ -1362,7 +1363,7 @@ class _ConcentricDials extends StatelessWidget {
         final tracks = <_DialTrack>[
           _DialTrack(
             label: 'Yrs',
-            color: const Color(0xFFFEFBEC),
+            color: AppColors.ringYears,
             inner: r5,
             outer: r6,
             value: years,
@@ -1375,7 +1376,7 @@ class _ConcentricDials extends StatelessWidget {
           ),
           _DialTrack(
             label: 'Mm',
-            color: const Color(0xFFFEF2C2),
+            color: AppColors.ringMonths,
             inner: r4,
             outer: r5,
             value: months,
@@ -1388,7 +1389,7 @@ class _ConcentricDials extends StatelessWidget {
           ),
           _DialTrack(
             label: 'Days',
-            color: const Color(0xFFDFD4AA),
+            color: AppColors.ringDays,
             inner: r3,
             outer: r4,
             value: days,
@@ -1401,7 +1402,7 @@ class _ConcentricDials extends StatelessWidget {
           ),
           _DialTrack(
             label: 'Hrs',
-            color: const Color(0xFF659BA5),
+            color: AppColors.ringHours,
             inner: r2,
             outer: r3,
             value: hours,
@@ -1414,7 +1415,7 @@ class _ConcentricDials extends StatelessWidget {
           ),
           _DialTrack(
             label: 'Mins',
-            color: const Color(0xFF84BAC4),
+            color: AppColors.ringMinutes,
             inner: r1,
             outer: r2,
             value: minutes,
@@ -1427,7 +1428,7 @@ class _ConcentricDials extends StatelessWidget {
           ),
           _DialTrack(
             label: 'Sec',
-            color: const Color(0xFFA9D1D9),
+            color: AppColors.ringSeconds,
             inner: r0,
             outer: r1,
             value: seconds,
@@ -1540,7 +1541,7 @@ class _DialPainter extends CustomPainter {
           fontFamily: 'Outfit',
           fontSize: track.labelSize,
           fontWeight: FontWeight.w700,
-          color: const Color(0xFF1E282A),
+          color: AppColors.dialLabel,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -1568,7 +1569,7 @@ class _ZodiacBackgroundPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF0F3A41), Color(0xFF13454E), Color(0xFF0A262C)],
+          colors: [AppColors.backgroundTop, AppColors.backgroundMid, AppColors.backgroundBottom],
           stops: [0, 0.45, 1],
         ).createShader(rect),
     );

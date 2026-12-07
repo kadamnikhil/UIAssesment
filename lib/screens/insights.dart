@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
 import 'package:ui_assessment/widgets/numerology_card.dart';
 import 'package:ui_assessment/widgets/star_divider.dart';
+import 'package:ui_assessment/constants/colors.dart';
 
 class InsightsPage extends StatefulWidget {
   const InsightsPage({super.key});
@@ -128,14 +129,14 @@ class _InsightsPageState extends State<InsightsPage> {
                       fontFamily: 'Outfit',
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.3,
                     ),
                   ),
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
-                  height: 36,
+                  height: 40,
                   child: SingleChildScrollView(
                     controller: _scopeScrollController,
                     scrollDirection: Axis.horizontal,
@@ -155,7 +156,7 @@ class _InsightsPageState extends State<InsightsPage> {
                               child: Text(
                                 '•',
                                 style: TextStyle(
-                                  color: Color(0xFF94A3B8),
+                                  color: AppColors.textHint,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -176,7 +177,7 @@ class _InsightsPageState extends State<InsightsPage> {
                           fontFamily: 'Outfit',
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF0D0D0D),
+                          color: AppColors.textBlack,
                         ),
                       ),
                       SizedBox(height: 2),
@@ -186,7 +187,7 @@ class _InsightsPageState extends State<InsightsPage> {
                           fontFamily: 'Outfit',
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFF0D0D0D),
+                          color: AppColors.textBlack,
                         ),
                       ),
                     ],
@@ -203,7 +204,7 @@ class _InsightsPageState extends State<InsightsPage> {
                       fontFamily: 'Outfit',
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF8E989A),
+                      color: AppColors.sectionLabel,
                       letterSpacing: 0.6,
                     ),
                   ),
@@ -240,7 +241,7 @@ class _InsightsPageState extends State<InsightsPage> {
                       fontFamily: 'Outfit',
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF8E989A),
+                      color: AppColors.sectionLabel,
                       letterSpacing: 0.6,
                     ),
                   ),
@@ -310,19 +311,21 @@ class _ScopeChip extends StatelessWidget {
                 fontSize: 14,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 letterSpacing: 0.6,
-                color: selected
-                    ? const Color(0xFF14474D)
-                    : const Color(0xFF64748B),
+                color: selected ? AppColors.tealDeep : AppColors.textMuted,
               ),
             ),
             const SizedBox(height: 4),
-            Container(
-              width: 36,
-              height: 1.5,
-              decoration: BoxDecoration(
-                color: selected ? const Color(0xFF14474D) : Colors.transparent,
-                borderRadius: BorderRadius.circular(1),
-              ),
+            SizedBox(
+              width: 46,
+              height: 4,
+              child: selected
+                  ? Image.asset(
+                      'assets/images/underline.png',
+                      width: 46,
+                      height: 3,
+                      fit: BoxFit.contain,
+                    )
+                  : null,
             ),
           ],
         ),
@@ -404,8 +407,8 @@ class _Chart extends StatelessWidget {
               left: cx - (orbit * math.cos(38 * math.pi / 180)) - chip,
               top: cy + (orbit * math.sin(38 * math.pi / 180)) - chip,
               child: const _BadgeChip(
-                background: Color(0xFFF8EFE5),
-                border: Color(0xFFD7C2AE),
+                background: AppColors.geminiChip,
+                border: AppColors.geminiChipBorder,
                 child: _GeminiChipIcon(),
               ),
             ),
@@ -413,8 +416,8 @@ class _Chart extends StatelessWidget {
               left: cx + (orbit * math.cos(38 * math.pi / 180)) - chip,
               top: cy + (orbit * math.sin(38 * math.pi / 180)) - chip,
               child: const _BadgeChip(
-                background: Color(0xFFFCECE8),
-                border: Color(0xFFE3B1A6),
+                background: AppColors.ariesChip,
+                border: AppColors.ariesChipBorder,
                 child: CustomPaint(
                   size: Size(15, 15),
                   painter: _AriesIconPainter(),
@@ -438,10 +441,10 @@ class _Chart extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: const RadialGradient(
-                        colors: [Color(0xFFFFFBF4), Color(0xFFFEE0C4)],
+                        colors: [AppColors.leoChipStart, AppColors.leoChipEnd],
                       ),
                       border: Border.all(
-                        color: const Color(0xFFF3BA89),
+                        color: AppColors.leoChipBorder,
                         width: 1.6,
                       ),
                       boxShadow: [
@@ -468,7 +471,7 @@ class _Chart extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ],
@@ -513,7 +516,7 @@ class _SignLabel extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 14,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF111827),
+            color: AppColors.textPrimary,
           ),
         ),
         Text(
@@ -521,7 +524,7 @@ class _SignLabel extends StatelessWidget {
           style: const TextStyle(
             fontFamily: 'Outfit',
             fontSize: 11.5,
-            color: Color(0xFF64748B),
+            color: AppColors.textMuted,
           ),
         ),
       ],
@@ -566,8 +569,8 @@ class _AssetChip extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: const Color(0xFFF8FAFC),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            color: AppColors.chipSurface,
+            border: Border.all(color: AppColors.border),
           ),
           child: Text(fallback, style: const TextStyle(fontSize: 15)),
         ),
@@ -630,7 +633,7 @@ class _AriesIconPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFA05446)
+      ..color = AppColors.ariesStroke
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6
       ..strokeCap = StrokeCap.round
@@ -693,10 +696,10 @@ class _FocusCard extends StatelessWidget {
       height: 64,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFEAF4F6), Color(0xFFD8ECF0)],
+          colors: [AppColors.mintStart, AppColors.mintEnd],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFD2E6EB), width: 1.1),
+        border: Border.all(color: AppColors.focusBorder, width: 1.1),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
@@ -720,7 +723,7 @@ class _FocusCard extends StatelessWidget {
                       style: const TextStyle(
                         fontFamily: 'Outfit',
                         fontSize: 15,
-                        color: Color(0xFF7B8C8F),
+                        color: AppColors.focusLabel,
                       ),
                     ),
                     TextSpan(
@@ -729,7 +732,7 @@ class _FocusCard extends StatelessWidget {
                         fontFamily: 'Outfit',
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF135A66),
+                        color: AppColors.tealFocus,
                       ),
                     ),
                   ],
@@ -753,9 +756,9 @@ class _HoroscopeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFFCF8E7),
+        color: AppColors.horoscopeFill,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF3ECD4), width: 1.1),
+        border: Border.all(color: AppColors.horoscopeBorder, width: 1.1),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
@@ -786,7 +789,7 @@ class _HoroscopeCard extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF111827),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -796,7 +799,7 @@ class _HoroscopeCard extends StatelessWidget {
                       fontFamily: 'Outfit',
                       fontSize: 13,
                       height: 1.55,
-                      color: Color(0xFF374151),
+                      color: AppColors.textBody,
                     ),
                   ),
                 ],
@@ -865,7 +868,7 @@ class _SymbolColumn extends StatelessWidget {
             fontFamily: 'Outfit',
             fontSize: 15,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF111827),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: 12),
@@ -893,7 +896,7 @@ class _SymbolColumn extends StatelessWidget {
               width: 3.5,
               height: 3.5,
               decoration: const BoxDecoration(
-                color: Color(0xFF197A88),
+                color: AppColors.tealDirection,
                 shape: BoxShape.circle,
               ),
             ),
@@ -904,7 +907,7 @@ class _SymbolColumn extends StatelessWidget {
                 fontFamily: 'Outfit',
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF197A88),
+                color: AppColors.tealDirection,
               ),
             ),
             const SizedBox(width: 7),
@@ -912,7 +915,7 @@ class _SymbolColumn extends StatelessWidget {
               width: 3.5,
               height: 3.5,
               decoration: const BoxDecoration(
-                color: Color(0xFF197A88),
+                color: AppColors.tealDirection,
                 shape: BoxShape.circle,
               ),
             ),
@@ -1049,7 +1052,7 @@ class _RingsPainter extends CustomPainter {
       center,
       134,
       Paint()
-        ..color = const Color(0xFFE7DFBF).withValues(alpha: 0.55)
+        ..color = AppColors.ringGold.withValues(alpha: 0.55)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -1059,8 +1062,8 @@ class _RingsPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            const Color(0xFFD4ECEA).withValues(alpha: 0.55),
-            const Color(0xFFEDF7F6).withValues(alpha: 0.25),
+            AppColors.ringMint.withValues(alpha: 0.55),
+            AppColors.ringMintSoft.withValues(alpha: 0.25),
             Colors.transparent,
           ],
           stops: const [0, 0.7, 1],
@@ -1070,7 +1073,7 @@ class _RingsPainter extends CustomPainter {
       center,
       102,
       Paint()
-        ..color = const Color(0xFF268C96).withValues(alpha: 0.28)
+        ..color = AppColors.tealRing.withValues(alpha: 0.28)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
@@ -1133,7 +1136,7 @@ class _StonesPainter extends CustomPainter {
       )
       ..lineTo(size.width, size.height)
       ..close();
-    canvas.drawPath(hill, Paint()..color = const Color(0xFF83B1BA));
+    canvas.drawPath(hill, Paint()..color = AppColors.stoneHill);
 
     final cx = size.width * 0.66;
     final bottom = Rect.fromCenter(
@@ -1141,11 +1144,11 @@ class _StonesPainter extends CustomPainter {
       width: 42,
       height: 19,
     );
-    canvas.drawOval(bottom, Paint()..color = const Color(0xFF237A87));
+    canvas.drawOval(bottom, Paint()..color = AppColors.stoneMid);
     canvas.drawOval(
       bottom,
       Paint()
-        ..color = const Color(0xFF15535C)
+        ..color = AppColors.stoneDark
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0,
     );
@@ -1155,11 +1158,11 @@ class _StonesPainter extends CustomPainter {
       width: 33,
       height: 15,
     );
-    canvas.drawOval(mid, Paint()..color = const Color(0xFFEAF5F7));
+    canvas.drawOval(mid, Paint()..color = AppColors.stoneFill);
     canvas.drawOval(
       mid,
       Paint()
-        ..color = const Color(0xFF237A87)
+        ..color = AppColors.stoneMid
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2,
     );
@@ -1169,11 +1172,11 @@ class _StonesPainter extends CustomPainter {
       width: 24,
       height: 12,
     );
-    canvas.drawOval(top, Paint()..color = const Color(0xFFB8DFE6));
+    canvas.drawOval(top, Paint()..color = AppColors.stoneTop);
     canvas.drawOval(
       top,
       Paint()
-        ..color = const Color(0xFF3E8F9C)
+        ..color = AppColors.stoneTopStroke
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0,
     );

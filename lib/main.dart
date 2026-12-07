@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ui_assessment/screens/home.dart';
+import 'package:ui_assessment/constants/colors.dart';
 
 void main() {
   runApp(const CosmicApp());
@@ -18,7 +19,7 @@ class CosmicApp extends StatelessWidget {
         useMaterial3: true,
         brightness: Brightness.dark,
         fontFamily: GoogleFonts.outfit().fontFamily,
-        scaffoldBackgroundColor: const Color(0xFF0F3A41),
+        scaffoldBackgroundColor: AppColors.backgroundTop,
       ),
       home: const HomePage(),
     );

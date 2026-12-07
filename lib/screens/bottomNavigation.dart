@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:ui_assessment/screens/home.dart';
 import 'package:ui_assessment/screens/insights.dart';
 import 'package:ui_assessment/screens/journal.dart';
+import 'package:ui_assessment/constants/colors.dart';
 
 class HomeBottomBar extends StatelessWidget {
   final int selectedIndex;
@@ -91,7 +92,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? const Color(0xFF298F9F) : const Color(0xFFBFBFBF);
+    final color = selected ? AppColors.tealNav : AppColors.navIdle;
     return Expanded(
       child: InkWell(
         onTap: onTap,
@@ -212,10 +213,10 @@ class _ActiveMarkPainter extends CustomPainter {
         height: size.height * 0.9,
       ),
       Paint()
-        ..color = const Color(0xFFC5F0F8)
+        ..color = AppColors.navGlow
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
     );
-    canvas.drawPath(path, Paint()..color = const Color(0xFF3D7C8E));
+    canvas.drawPath(path, Paint()..color = AppColors.tealMark);
   }
 
   @override

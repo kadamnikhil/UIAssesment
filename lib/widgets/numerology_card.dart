@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:ui_assessment/constants/colors.dart';
 
 class NumerologyCard extends StatefulWidget {
   final bool initiallyRevealed;
@@ -158,7 +159,7 @@ class _NumerologyCardState extends State<NumerologyCard>
                                   fontFamily: 'Outfit',
                                   fontSize: 16.5 * scale,
                                   fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF1C6370),
+                                  color: AppColors.numerologyTitle,
                                 ),
                               ),
                             ),
@@ -176,7 +177,7 @@ class _NumerologyCardState extends State<NumerologyCard>
                                     fontFamily: 'Outfit',
                                     fontSize: 15 * scale,
                                     fontWeight: FontWeight.w600,
-                                    color: const Color(0xFF081C20),
+                                    color: AppColors.numerologyInk,
                                   ),
                                 ),
                                 SizedBox(height: 6 * scale),
@@ -186,7 +187,7 @@ class _NumerologyCardState extends State<NumerologyCard>
                                     fontFamily: 'Outfit',
                                     fontSize: 13 * scale,
                                     fontWeight: FontWeight.w400,
-                                    color: const Color(0xFF595959),
+                                    color: AppColors.numerologyHint,
                                     height: 1.38,
                                   ),
                                 ),
@@ -299,7 +300,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFEF2C2), Colors.white],
+          colors: [AppColors.ringMonths, Colors.white],
         ).createShader(rect),
     );
 
@@ -322,8 +323,8 @@ class _NumerologyPainter extends CustomPainter {
         Paint()
           ..shader = RadialGradient(
             colors: [
-              const Color(0xFF87DBEA).withValues(alpha: 0.42 * glowIntensity),
-              const Color(0xFF87DBEA).withValues(alpha: 0.0),
+              AppColors.numerologyGlow.withValues(alpha: 0.42 * glowIntensity),
+              AppColors.numerologyGlow.withValues(alpha: 0.0),
             ],
             stops: const [0.45, 1.0],
           ).createShader(
@@ -343,7 +344,7 @@ class _NumerologyPainter extends CustomPainter {
       sphereRadius,
       Paint()
         ..shader = const RadialGradient(
-          colors: [Color(0xFF87DBEA), Color(0xFF1C6370)],
+          colors: [AppColors.numerologyGlow, AppColors.numerologyTitle],
         ).createShader(sphereRect),
     );
 
@@ -356,7 +357,7 @@ class _NumerologyPainter extends CustomPainter {
           ..shader = RadialGradient(
             colors: [
               Colors.white.withValues(alpha: 0.32 * glowIntensity),
-              const Color(0xFF87DBEA).withValues(alpha: 0.14 * glowIntensity),
+              AppColors.numerologyGlow.withValues(alpha: 0.14 * glowIntensity),
               Colors.transparent,
             ],
             stops: const [0.0, 0.55, 1.0],
@@ -415,8 +416,8 @@ class _NumerologyPainter extends CustomPainter {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  const Color(0xFF155662).withValues(alpha: alpha),
-                  const Color(0xFFE4FBFF).withValues(alpha: alpha),
+                  AppColors.numerologyRingDark.withValues(alpha: alpha),
+                  AppColors.numerologyRingLight.withValues(alpha: alpha),
                 ],
               ).createShader(
                 Rect.fromLTWH(0, 0, d.size * s, d.size * 1.15 * s),
@@ -452,7 +453,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF207180), Color(0x7376A7AB), Color(0x00FFFCF0)],
+          colors: [AppColors.numerologyOrbit, Color(0x7376A7AB), Color(0x00FFFCF0)],
           stops: [0.0, 0.51, 0.96],
         ).createShader(
           Rect.fromLTWH(130 * s, 161.263 * s, 45 * s, 70.737 * s),
@@ -472,7 +473,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF207180), Color(0x965B7576), Color(0x00FFFBEE)],
+          colors: [AppColors.numerologyOrbit, Color(0x965B7576), Color(0x00FFFBEE)],
           stops: [0.03, 0.38, 1.0],
         ).createShader(
           Rect.fromLTWH(175 * s, 161.263 * s, 44 * s, 70.737 * s),
@@ -492,7 +493,7 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFBEDDE2), Color(0xFF398C9C)],
+          colors: [AppColors.numerologyBandStart, AppColors.numerologyBandEnd],
         ).createShader(
           Rect.fromLTWH(130 * s, 148 * s, 89 * s, 25.642 * s),
         ),
@@ -530,8 +531,8 @@ class _NumerologyPainter extends CustomPainter {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  const Color(0xFF94CAD3).withValues(alpha: d.opacity),
-                  const Color(0xFF1E6572).withValues(alpha: d.opacity),
+                  AppColors.numerologyTick.withValues(alpha: d.opacity),
+                  AppColors.numerologyTickEnd.withValues(alpha: d.opacity),
                 ],
               ).createShader(digitRect),
           ),
@@ -613,7 +614,7 @@ class _NumerologyPainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: gradBegin,
         end: gradEnd,
-        colors: const [Color(0xFFFEF2C2), Color(0xFF277583)],
+        colors: const [AppColors.ringMonths, AppColors.numerologyBase],
       ).createShader(ovalRect);
 
     canvas.save();

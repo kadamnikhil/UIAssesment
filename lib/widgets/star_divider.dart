@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ui_assessment/constants/colors.dart';
 
 class StarDivider extends StatelessWidget {
   const StarDivider({super.key});
@@ -35,11 +36,11 @@ class _FadeLine extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: flip
-              ? const [Color(0xFF1E6C75), Color(0x221E6C75), Colors.transparent]
+              ? const [AppColors.teal, Color(0x221E6C75), Colors.transparent]
               : const [
                   Colors.transparent,
                   Color(0x221E6C75),
-                  Color(0xFF1E6C75),
+                  AppColors.teal,
                 ],
         ),
       ),
@@ -56,7 +57,7 @@ class _Dot extends StatelessWidget {
       width: 3.5,
       height: 3.5,
       decoration: const BoxDecoration(
-        color: Color(0xFF1E6C75),
+        color: AppColors.teal,
         shape: BoxShape.circle,
       ),
     );
@@ -77,7 +78,7 @@ class _StarPainter extends CustomPainter {
       ..quadraticBezierTo(cx, cy, 0, cy)
       ..quadraticBezierTo(cx, cy, cx, 0)
       ..close();
-    canvas.drawPath(path, Paint()..color = const Color(0xFF1E6C75));
+    canvas.drawPath(path, Paint()..color = AppColors.teal);
   }
 
   @override
