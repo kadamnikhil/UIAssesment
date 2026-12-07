@@ -108,17 +108,12 @@ class _InsightsPageState extends State<InsightsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final data = _scopeContent[_scope]!;
+    final data = _scopeContent['TODAY']!;
 
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          const Positioned.fill(
-            child: RepaintBoundary(
-              child: CustomPaint(painter: _PageGlowPainter()),
-            ),
-          ),
           SafeArea(
             bottom: false,
             child: ListView(
@@ -152,7 +147,7 @@ class _InsightsPageState extends State<InsightsPage> {
                           _ScopeChip(
                             label: _scopes[i],
                             selected: _scopes[i] == _scope,
-                            onTap: () => setState(() => _scope = _scopes[i]),
+                            onTap: () {},
                           ),
                           if (i != _scopes.length - 1)
                             const Padding(
@@ -179,9 +174,9 @@ class _InsightsPageState extends State<InsightsPage> {
                         'Gilli Gaurav Singh',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF111827),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF0D0D0D),
                         ),
                       ),
                       SizedBox(height: 2),
@@ -189,8 +184,9 @@ class _InsightsPageState extends State<InsightsPage> {
                         'You • Sept 22, 2001',
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 13,
-                          color: Color(0xFF64748B),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF0D0D0D),
                         ),
                       ),
                     ],
@@ -205,8 +201,8 @@ class _InsightsPageState extends State<InsightsPage> {
                     'ASTROLOGY',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
                       color: Color(0xFF8E989A),
                       letterSpacing: 0.6,
                     ),
@@ -229,10 +225,7 @@ class _InsightsPageState extends State<InsightsPage> {
                   ),
                 ),
                 const SizedBox(height: 22),
-                _DirectionRow(
-                  direction: data.direction,
-                  colour: data.colour,
-                ),
+                _DirectionRow(direction: data.direction, colour: data.colour),
                 const SizedBox(height: 22),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -245,8 +238,8 @@ class _InsightsPageState extends State<InsightsPage> {
                     'NUMEROLOGY',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
                       color: Color(0xFF8E989A),
                       letterSpacing: 0.6,
                     ),
@@ -314,7 +307,7 @@ class _ScopeChip extends StatelessWidget {
               label,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 letterSpacing: 0.6,
                 color: selected
@@ -323,25 +316,14 @@ class _ScopeChip extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            if (selected) ...[
-              Container(
-                width: 40,
-                height: 1.5,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF14474D),
-                  borderRadius: BorderRadius.circular(1),
-                ),
+            Container(
+              width: 36,
+              height: 1.5,
+              decoration: BoxDecoration(
+                color: selected ? const Color(0xFF14474D) : Colors.transparent,
+                borderRadius: BorderRadius.circular(1),
               ),
-              const SizedBox(height: 2.5),
-              Container(
-                width: 3,
-                height: 3,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF14474D),
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ],
+            ),
           ],
         ),
       ),
@@ -354,63 +336,48 @@ class _Chart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const size = 336.0;
-    const cx = size / 2;
+    const chartSize = 310.0;
+    const cx = chartSize / 2;
     const cy = 142.0;
-    const orbit = 92.0;
-
-    Offset polar(double degrees) {
-      final rad = degrees * math.pi / 180;
-      return Offset(cx + orbit * math.cos(rad), cy + orbit * math.sin(rad));
-    }
-
-    final cancerPos = polar(166);
-    final geminiPos = polar(132);
-    final ariesPos = polar(48);
-    final taurusPos = polar(14);
+    // Chips sit on the outer ring, not on the wheel.
+    const orbit = 134.0;
+    const chip = 16.0;
 
     return Center(
       child: SizedBox(
-        width: size,
-        height: 300,
+        width: chartSize,
+        height: 335,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
             const Positioned.fill(
-              child: CustomPaint(painter: _RingsPainter(cx: cx, cy: cy)),
-            ),
-            Positioned(
-              left: cx - 111,
-              top: cy - 109,
-              child: Opacity(
-                opacity: 0.78,
-                child: Image.asset(
-                  'assets/images/chart_wheel.png',
-                  width: 222,
-                  height: 218,
-                  fit: BoxFit.contain,
-                ),
+              child: CustomPaint(
+                painter: _RingsPainter(cx: cx, cy: cy),
               ),
             ),
             Positioned(
-              left: cx - 48,
-              top: cy - 48,
-              child: ClipRect(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  heightFactor: 0.96,
-                  child: Image.asset(
-                    'assets/images/leo_lion_hires.png',
-                    width: 96,
-                    height: 92,
-                    fit: BoxFit.contain,
-                  ),
-                ),
+              left: cx - 102.5,
+              top: cy - 101,
+              child: Image.asset(
+                'assets/images/chart_wheel.png',
+                width: 205,
+                height: 202,
+                fit: BoxFit.contain,
+              ),
+            ),
+            Positioned(
+              left: cx - 55,
+              top: cy - 64,
+              child: Image.asset(
+                'assets/images/leo_lion_hires.png',
+                width: 110,
+                height: 112,
+                fit: BoxFit.contain,
               ),
             ),
             const Positioned(
-              left: 4,
-              top: 12,
+              left: 0,
+              top: 14,
               child: _SignLabel(
                 name: 'Cancer',
                 caption: 'Sun sign',
@@ -419,8 +386,8 @@ class _Chart extends StatelessWidget {
               ),
             ),
             const Positioned(
-              right: 4,
-              top: 12,
+              right: 0,
+              top: 14,
               child: _SignLabel(
                 name: 'Leo',
                 caption: 'Moon sign',
@@ -429,13 +396,13 @@ class _Chart extends StatelessWidget {
               ),
             ),
             Positioned(
-              left: cancerPos.dx - 16,
-              top: cancerPos.dy - 16,
+              left: cx - (orbit * math.cos(25 * math.pi / 180)) - chip,
+              top: cy - (orbit * math.sin(25 * math.pi / 180)) - chip,
               child: const _AssetChip('assets/images/chip_cancer.png', '♋'),
             ),
             Positioned(
-              left: geminiPos.dx - 16,
-              top: geminiPos.dy - 16,
+              left: cx - (orbit * math.cos(38 * math.pi / 180)) - chip,
+              top: cy + (orbit * math.sin(38 * math.pi / 180)) - chip,
               child: const _BadgeChip(
                 background: Color(0xFFF8EFE5),
                 border: Color(0xFFD7C2AE),
@@ -443,8 +410,8 @@ class _Chart extends StatelessWidget {
               ),
             ),
             Positioned(
-              left: ariesPos.dx - 16,
-              top: ariesPos.dy - 16,
+              left: cx + (orbit * math.cos(38 * math.pi / 180)) - chip,
+              top: cy + (orbit * math.sin(38 * math.pi / 180)) - chip,
               child: const _BadgeChip(
                 background: Color(0xFFFCECE8),
                 border: Color(0xFFE3B1A6),
@@ -455,18 +422,18 @@ class _Chart extends StatelessWidget {
               ),
             ),
             Positioned(
-              left: taurusPos.dx - 16,
-              top: taurusPos.dy - 16,
+              left: cx + (orbit * math.cos(25 * math.pi / 180)) - chip,
+              top: cy - (orbit * math.sin(25 * math.pi / 180)) - chip,
               child: const _AssetChip('assets/images/chip_taurus.png', '♉'),
             ),
             Positioned(
-              left: cx - 26,
-              top: cy + orbit - 24,
+              left: cx - 25,
+              top: cy + orbit - 25,
               child: Column(
                 children: [
                   Container(
-                    width: 48,
-                    height: 48,
+                    width: 50,
+                    height: 50,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -479,7 +446,9 @@ class _Chart extends StatelessWidget {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFEA580C).withValues(alpha: 0.22),
+                          color: const Color(
+                            0xFFEA580C,
+                          ).withValues(alpha: 0.22),
                           blurRadius: 10,
                           offset: const Offset(0, 3),
                         ),
@@ -534,8 +503,9 @@ class _SignLabel extends StatelessWidget {
       errorBuilder: (_, _, _) => const SizedBox(width: 22, height: 22),
     );
     final text = Column(
-      crossAxisAlignment:
-          iconFirst ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+      crossAxisAlignment: iconFirst
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.end,
       children: [
         Text(
           name,
@@ -899,7 +869,12 @@ class _SymbolColumn extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Image.asset(image, width: 98, height: 98, fit: BoxFit.contain),
+        Image.asset(
+          image,
+          width: (title == 'Favourable Direction') ? 99 : 75,
+          height: (title == 'Favourable Direction') ? 116 : 116,
+          fit: BoxFit.contain,
+        ),
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -968,14 +943,17 @@ class _FunFactsCard extends StatelessWidget {
     return Stack(
       children: [
         Positioned.fill(
-          child: Image.asset('assets/images/fun_facts_bg.png', fit: BoxFit.fill),
+          child: Image.asset(
+            'assets/images/fun_facts_bg.png',
+            fit: BoxFit.fill,
+          ),
         ),
         Positioned(
           top: 4,
           right: 112,
           child: IgnorePointer(
             child: Opacity(
-              opacity: 0.14,
+              opacity: 0.9,
               child: Image.asset(
                 'assets/images/cloud_outline_1.png',
                 width: 70,
@@ -989,7 +967,7 @@ class _FunFactsCard extends StatelessWidget {
           left: 48,
           child: IgnorePointer(
             child: Opacity(
-              opacity: 0.11,
+              opacity: 0.9,
               child: Image.asset(
                 'assets/images/cloud_outline_2.png',
                 width: 68,
@@ -999,11 +977,11 @@ class _FunFactsCard extends StatelessWidget {
           ),
         ),
         Positioned(
-          bottom: 2,
-          right: 26,
+          bottom: 8,
+          right: 8,
           child: IgnorePointer(
             child: Opacity(
-              opacity: 0.12,
+              opacity: 0.9,
               child: Image.asset(
                 'assets/images/cloud_outline_2.png',
                 width: 74,
@@ -1021,7 +999,7 @@ class _FunFactsCard extends StatelessWidget {
                 'Fun Facts',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
@@ -1031,11 +1009,12 @@ class _FunFactsCard extends StatelessWidget {
                 fact,
                 style: const TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 13,
-                  height: 1.5,
+                  fontSize: 12,
+                  height: 2,
                   color: Color(0xFFF1F5F9),
                 ),
               ),
+              const SizedBox(height: 4),
             ],
           ),
         ),
@@ -1068,28 +1047,32 @@ class _RingsPainter extends CustomPainter {
     final center = Offset(cx, cy);
     canvas.drawCircle(
       center,
-      126,
+      134,
       Paint()
-        ..color = const Color(0x8CE3D9B8)
+        ..color = const Color(0xFFE7DFBF).withValues(alpha: 0.55)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.0,
+        ..strokeWidth = 1,
     );
     canvas.drawCircle(
       center,
-      94,
+      104,
       Paint()
-        ..shader = const RadialGradient(
-          colors: [Color(0x99CBE7E6), Color(0x4DEAF5F4), Color(0x00000000)],
-          stops: [0, 0.72, 1],
-        ).createShader(Rect.fromCircle(center: center, radius: 94)),
+        ..shader = RadialGradient(
+          colors: [
+            const Color(0xFFD4ECEA).withValues(alpha: 0.55),
+            const Color(0xFFEDF7F6).withValues(alpha: 0.25),
+            Colors.transparent,
+          ],
+          stops: const [0, 0.7, 1],
+        ).createShader(Rect.fromCircle(center: center, radius: 104)),
     );
     canvas.drawCircle(
       center,
-      92,
+      102,
       Paint()
-        ..color = const Color(0x47268C96)
+        ..color = const Color(0xFF268C96).withValues(alpha: 0.28)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.9,
+        ..strokeWidth = 1,
     );
   }
 
@@ -1103,8 +1086,11 @@ class _StonesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final cloud1Center = Offset(size.width * 0.34, size.height * 0.28);
-    final cloud1Rect =
-        Rect.fromCenter(center: cloud1Center, width: 64, height: 28);
+    final cloud1Rect = Rect.fromCenter(
+      center: cloud1Center,
+      width: 64,
+      height: 28,
+    );
     canvas.drawOval(
       cloud1Rect,
       Paint()
@@ -1114,8 +1100,11 @@ class _StonesPainter extends CustomPainter {
     );
 
     final cloud2Center = Offset(size.width * 0.80, size.height * 0.24);
-    final cloud2Rect =
-        Rect.fromCenter(center: cloud2Center, width: 58, height: 26);
+    final cloud2Rect = Rect.fromCenter(
+      center: cloud2Center,
+      width: 58,
+      height: 26,
+    );
     canvas.drawOval(
       cloud2Rect,
       Paint()
@@ -1187,49 +1176,6 @@ class _StonesPainter extends CustomPainter {
         ..color = const Color(0xFF3E8F9C)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _PageGlowPainter extends CustomPainter {
-  const _PageGlowPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
-    final top = Rect.fromLTWH(0, 0, size.width, size.height * 0.46);
-    canvas.drawRect(
-      top,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.95, -0.9),
-          radius: 0.9,
-          colors: [Color(0xD9D7EAE9), Color(0x59EDF6F5), Color(0x00FFFFFF)],
-          stops: [0, 0.48, 1],
-        ).createShader(top),
-    );
-    canvas.drawRect(
-      top,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(0.95, -0.95),
-          radius: 0.85,
-          colors: [Color(0xBFD8EBED), Color(0x45EDF6F6), Color(0x00FFFFFF)],
-          stops: [0, 0.48, 1],
-        ).createShader(top),
-    );
-    canvas.drawRect(
-      top,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(0.85, 0.15),
-          radius: 0.85,
-          colors: [Color(0xC9F9F0D3), Color(0x59FDF9E8), Color(0x00FFFFFF)],
-          stops: [0, 0.52, 1],
-        ).createShader(top),
     );
   }
 
