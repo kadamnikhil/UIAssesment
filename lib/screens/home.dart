@@ -143,9 +143,10 @@ class _Header extends StatelessWidget {
                 Text(
                   'Good Evening,',
                   style: TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
+                    fontVariations: const [FontVariation.weight(400)],
                     color: AppColors.greeting,
                   ),
                 ),
@@ -153,7 +154,7 @@ class _Header extends StatelessWidget {
                 Text(
                   'Saniya',
                   style: TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Geist',
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                     color: AppColors.greetingMuted,
@@ -164,9 +165,10 @@ class _Header extends StatelessWidget {
                 Text(
                   'Air  •  Mutable  •  Mercury',
                   style: TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
+                    fontVariations: const [FontVariation.weight(500)],
                     color: AppColors.greetingAccent,
                   ),
                 ),
@@ -295,7 +297,7 @@ class _HomeSheet extends StatelessWidget {
 }
 
 const _sectionStyle = TextStyle(
-  fontFamily: 'Outfit',
+  fontFamily: 'Geist',
   fontSize: 16,
   fontWeight: FontWeight.w600,
   color: AppColors.sectionLabel,

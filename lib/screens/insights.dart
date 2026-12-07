@@ -148,7 +148,7 @@ class _InsightsPageState extends State<InsightsPage> {
                   child: Text(
                     'Insights',
                     style: TextStyle(
-                      fontFamily: 'Outfit',
+                      fontFamily: 'Geist',
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
@@ -196,7 +196,7 @@ class _InsightsPageState extends State<InsightsPage> {
                       Text(
                         'Gilli Gaurav Singh',
                         style: TextStyle(
-                          fontFamily: 'Outfit',
+                          fontFamily: 'Geist',
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
                           color: AppColors.textBlack,
@@ -206,9 +206,10 @@ class _InsightsPageState extends State<InsightsPage> {
                       Text(
                         'You • Sept 22, 2001',
                         style: TextStyle(
-                          fontFamily: 'Outfit',
+                          fontFamily: 'Satoshi',
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
+                          fontVariations: const [FontVariation.weight(400)],
                           color: AppColors.textBlack,
                         ),
                       ),
@@ -223,7 +224,7 @@ class _InsightsPageState extends State<InsightsPage> {
                   child: Text(
                     'ASTROLOGY',
                     style: TextStyle(
-                      fontFamily: 'Outfit',
+                      fontFamily: 'Geist',
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: AppColors.sectionLabel,
@@ -260,7 +261,7 @@ class _InsightsPageState extends State<InsightsPage> {
                   child: Text(
                     'NUMEROLOGY',
                     style: TextStyle(
-                      fontFamily: 'Outfit',
+                      fontFamily: 'Geist',
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: AppColors.sectionLabel,

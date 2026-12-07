@@ -117,6 +117,7 @@ class _JournalPageState extends State<JournalPage> {
                         style: TextStyle(
                           fontFamily: 'Satoshi',
                           fontWeight: FontWeight.w400,
+                          fontVariations: const [FontVariation.weight(400)],
                           fontSize: 16,
                           color: AppColors.textPrimary,
                         ),
@@ -168,7 +169,7 @@ class _JournalPageState extends State<JournalPage> {
                         child: Text(
                           'Recent Entries',
                           style: TextStyle(
-                            fontFamily: 'Outfit',
+                            fontFamily: 'Geist',
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
@@ -179,9 +180,10 @@ class _JournalPageState extends State<JournalPage> {
                       Text(
                         '+ Add Entry',
                         style: TextStyle(
-                          fontFamily: 'Outfit',
+                          fontFamily: 'Satoshi',
                           fontSize: 15,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w400,
+                          fontVariations: const [FontVariation.weight(500)],
                           color: AppColors.tealLink,
                         ),
                       ),
@@ -308,10 +310,11 @@ class _EntryCard extends StatelessWidget {
                 Text(
                   entry.day,
                   style: const TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
                     color: AppColors.tealDate,
+                    fontVariations: const [FontVariation.weight(700)],
                     height: 1,
                   ),
                 ),
@@ -319,21 +322,23 @@ class _EntryCard extends StatelessWidget {
                 Text(
                   entry.month,
                   style: const TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
+                    fontVariations: const [FontVariation.weight(700)],
                     height: 1,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   entry.weekday,
                   style: const TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: AppColors.textCharcoal,
+                    fontVariations: const [FontVariation.weight(500)],
                   ),
                 ),
               ],
@@ -351,11 +356,12 @@ class _EntryCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                     height: 1.2,
+                    fontVariations: const [FontVariation.weight(700)],
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -364,21 +370,23 @@ class _EntryCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: AppColors.textSecondary,
                     height: 1.35,
+                    fontVariations: const [FontVariation.weight(400)],
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   entry.time,
                   style: const TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Satoshi',
                     fontSize: 10,
                     fontWeight: FontWeight.w400,
                     color: AppColors.textCharcoal,
+                    fontVariations: const [FontVariation.weight(400)],
                   ),
                 ),
               ],
