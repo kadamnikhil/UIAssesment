@@ -23,77 +23,20 @@ class _InsightsPageState extends State<InsightsPage> {
     'YEAR',
   ];
 
-  static const _scopeContent = <String, _ScopeInsights>{
-    'YESTERDAY': _ScopeInsights(
-      focusLabel: 'Focus of the day: ',
-      focusValue: 'Reflection',
-      horoscopeTitle: "Your yesterday's horoscope",
-      horoscopeBody:
-          'You moved through moments that asked for patience and quiet clarity. Trust what felt aligned yesterday and let lingering doubts fade gently.',
-      direction: 'East',
-      colour: 'Sage',
-      funFact:
-          "Leo is ruled by the Sun ☀️, which is why it's traditionally associated with confidence, creativity, warmth, and a natural desire to shine.",
-    ),
-    'TODAY': _ScopeInsights(
-      focusLabel: 'Focus of the day: ',
-      focusValue: 'Career',
-      horoscopeTitle: "Your today's horoscope",
-      horoscopeBody:
-          'Give yourself time to heal and focus on your well-being today. Avoid unhealthy habits and choose nourishing foods. Stay patient—positive career opportunities are on the way, while love brings warmth and connection.',
-      direction: 'North',
-      colour: 'Pink',
-      funFact:
-          "Leo is ruled by the Sun ☀️, which is why it's traditionally associated with confidence, creativity, warmth, and a natural desire to shine.",
-    ),
-    'TOMORROW': _ScopeInsights(
-      focusLabel: 'Focus of tomorrow: ',
-      focusValue: 'Clarity',
-      horoscopeTitle: "Your tomorrow's horoscope",
-      horoscopeBody:
-          'A fresh conversation opens a promising door tomorrow. Keep your schedule light in the morning so you can respond thoughtfully when inspiration strikes.',
-      direction: 'North-East',
-      colour: 'Gold',
-      funFact:
-          "Leo is ruled by the Sun ☀️, which is why it's traditionally associated with confidence, creativity, warmth, and a natural desire to shine.",
-    ),
-    'WEEK': _ScopeInsights(
-      focusLabel: 'Focus of the week: ',
-      focusValue: 'Balance',
-      horoscopeTitle: "Your week's horoscope",
-      horoscopeBody:
-          'Steady progress beats rushed decisions this week. Carve out space for creative work mid-week and reconnect with someone who uplifts your spirit.',
-      direction: 'North',
-      colour: 'Teal',
-      funFact:
-          "Leo is ruled by the Sun ☀️, which is why it's traditionally associated with confidence, creativity, warmth, and a natural desire to shine.",
-    ),
-    'MONTH': _ScopeInsights(
-      focusLabel: 'Focus of the month: ',
-      focusValue: 'Growth',
-      horoscopeTitle: "Your month's horoscope",
-      horoscopeBody:
-          'This month rewards consistency and authentic self-expression. Long-term intentions gain momentum as you align daily habits with your bigger vision.',
-      direction: 'West',
-      colour: 'Amber',
-      funFact:
-          "Leo is ruled by the Sun ☀️, which is why it's traditionally associated with confidence, creativity, warmth, and a natural desire to shine.",
-    ),
-    'YEAR': _ScopeInsights(
-      focusLabel: 'Focus of the year: ',
-      focusValue: 'Purpose',
-      horoscopeTitle: "Your year's horoscope",
-      horoscopeBody:
-          'A transformative year invites deeper self-trust and bold creative leadership. Embrace new chapters with grounded confidence and an open heart.',
-      direction: 'North',
-      colour: 'Pink',
-      funFact:
-          "Leo is ruled by the Sun ☀️, which is why it's traditionally associated with confidence, creativity, warmth, and a natural desire to shine.",
-    ),
-  };
+  static const _today = _ScopeInsights(
+    focusLabel: 'Focus of the day: ',
+    focusValue: 'Career',
+    horoscopeTitle: "Your today's horoscope",
+    horoscopeBody:
+        'Give yourself time to heal and focus on your well-being today. Avoid unhealthy habits and choose nourishing foods. Stay patient—positive career opportunities are on the way, while love brings warmth and connection.',
+    direction: 'North',
+    colour: 'Pink',
+    funFact:
+        "Leo is ruled by the Sun ☀️, which is why it's traditionally associated with confidence, creativity, warmth, and a natural desire to shine.",
+  );
 
   late final ScrollController _scopeScrollController;
-  String _scope = 'TODAY';
+  static const _scope = 'TODAY';
 
   @override
   void initState() {
@@ -109,7 +52,7 @@ class _InsightsPageState extends State<InsightsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final data = _scopeContent['TODAY']!;
+    const data = _today;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -209,7 +152,7 @@ class _InsightsPageState extends State<InsightsPage> {
                           fontFamily: 'Satoshi',
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
-                          fontVariations: const [FontVariation.weight(400)],
+                          fontVariations: [FontVariation.weight(400)],
                           color: AppColors.textBlack,
                         ),
                       ),

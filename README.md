@@ -1,16 +1,47 @@
 # ui_assessment
 
-A new Flutter project.
+Cosmic journal app with three screens: Home, Journal, and Insights.
 
-## Getting Started
+## Before you start
 
-This project is a starting point for a Flutter application.
+1. Install Flutter: https://docs.flutter.dev/get-started/install
+2. Open Android Studio or Xcode and start one phone emulator.
+3. Stay online the first time you run the app. It downloads the Outfit font.
 
-A few resources to get you started if this is your first Flutter project:
+## Run the app
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Open a terminal in this folder, then run these commands one by one:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+```
+
+```bash
+flutter devices
+```
+
+```bash
+flutter run
+```
+
+- `flutter pub get` downloads the packages.
+- `flutter devices` shows the phones you can use.
+- `flutter run` opens the app on that phone.
+
+If more than one phone is listed, use the id from `flutter devices`:
+
+```bash
+flutter run -d emulator-5554
+```
+
+Replace `emulator-5554` with the id shown on your machine.
+
+## Optional checks
+
+```bash
+flutter analyze
+```
+
+```bash
+flutter test
+```

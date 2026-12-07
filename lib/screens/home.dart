@@ -146,7 +146,7 @@ class _Header extends StatelessWidget {
                     fontFamily: 'Satoshi',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
-                    fontVariations: const [FontVariation.weight(400)],
+                    fontVariations: [FontVariation.weight(400)],
                     color: AppColors.greeting,
                   ),
                 ),
@@ -168,7 +168,7 @@ class _Header extends StatelessWidget {
                     fontFamily: 'Satoshi',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    fontVariations: const [FontVariation.weight(500)],
+                    fontVariations: [FontVariation.weight(500)],
                     color: AppColors.greetingAccent,
                   ),
                 ),
@@ -303,337 +303,6 @@ const _sectionStyle = TextStyle(
   color: AppColors.sectionLabel,
   letterSpacing: 0.6,
 );
-
-class _GoalCard extends StatelessWidget {
-  const _GoalCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final scale = constraints.maxWidth / 326.0;
-        final height = 176.0 * scale;
-        return Container(
-          height: height,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: const LinearGradient(
-              colors: [AppColors.goalStart, AppColors.goalEnd],
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Stack(
-              children: [
-                Positioned(
-                  left: 0,
-                  bottom: 0,
-                  width: 326 * scale,
-                  height: 88 * scale,
-                  child: Image.asset(
-                    'assets/images/Vector_1.png',
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, _, _) => const SizedBox(),
-                  ),
-                ),
-                Positioned(
-                  left: 92 * scale,
-                  top: 42 * scale,
-                  width: 172 * scale,
-                  height: 66 * scale,
-                  child: Image.asset(
-                    'assets/images/Vector.png',
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, _, _) => const SizedBox(),
-                  ),
-                ),
-                Positioned(
-                  left: 210 * scale,
-                  top: 14 * scale,
-                  width: 24 * scale,
-                  height: 30 * scale,
-                  child: Image.asset(
-                    'assets/images/flag.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) => const SizedBox(),
-                  ),
-                ),
-                Positioned(
-                  left: 0,
-                  bottom: 0,
-                  width: 198 * scale,
-                  height: 70 * scale,
-                  child: Image.asset(
-                    'assets/images/Vector_3.png',
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, _, _) => const SizedBox(),
-                  ),
-                ),
-                Positioned(
-                  right: 0,
-                  bottom: 0,
-                  width: 192 * scale,
-                  height: 107 * scale,
-                  child: Image.asset(
-                    'assets/images/Vector_2.png',
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, _, _) => const SizedBox(),
-                  ),
-                ),
-                Positioned(
-                  top: 18 * scale,
-                  left: 20 * scale,
-                  child: Text(
-                    'No Goals Yet',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 20 * scale,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 48 * scale,
-                  left: 20 * scale,
-                  child: Text(
-                    'Let your intentions guide\nyour journey.',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.5 * scale,
-                      color: AppColors.textBody,
-                      height: 1.25,
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 18 * scale,
-                  right: 18 * scale,
-                  bottom: 14 * scale,
-                  child: GestureDetector(
-                    onTap: () => _createGoal(context),
-                    child: Container(
-                      height: 44 * scale,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.95),
-                          width: 1.5,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.add,
-                            color: Colors.white,
-                            size: 18 * scale,
-                          ),
-                          SizedBox(width: 6 * scale),
-                          Text(
-                            'Create Your Goal',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 15 * scale,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-void _createGoal(BuildContext context) {
-  final title = TextEditingController();
-  showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
-    builder: (context) {
-      return Padding(
-        padding: EdgeInsets.fromLTRB(
-          24,
-          18,
-          24,
-          24 + MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Create Your Goal',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 14),
-            TextField(
-              controller: title,
-              style: const TextStyle(
-                fontFamily: 'Outfit',
-                color: AppColors.textPrimary,
-              ),
-              decoration: const InputDecoration(
-                hintText: 'What do you want to focus on?',
-              ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.tealDeep,
-                ),
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Save'),
-              ),
-            ),
-          ],
-        ),
-      );
-    },
-  ).whenComplete(title.dispose);
-}
-
-class _HoroscopeCard extends StatelessWidget {
-  const _HoroscopeCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(
-          height: 188,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.12),
-                blurRadius: 14,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [AppColors.backgroundTop, AppColors.backgroundBottom],
-                    ),
-                  ),
-                ),
-                Image.asset(
-                  'assets/images/horoscope_bg.png',
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const SizedBox(),
-                ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(20, 18, 20, 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Gemini',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 21,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        '13 August 2026',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.dateMuted,
-                        ),
-                      ),
-                      SizedBox(height: 12),
-                      Expanded(
-                        child: Text(
-                          'Your natural curiosity is your strength today. Stay open to new ideas, but give yourself time to focus before making decisions.',
-                          maxLines: 4,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 13,
-                            color: AppColors.horoscopeBody,
-                            height: 1.35,
-                          ),
-                        ),
-                      ),
-                      Align(
-                        alignment: Alignment.bottomRight,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'Read more',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.readMore,
-                              ),
-                            ),
-                            SizedBox(width: 4),
-                            Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              size: 11,
-                              color: AppColors.readMore,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Positioned(
-          right: 28,
-          top: -12,
-          width: 86,
-          height: 72,
-          child: Image.asset(
-            'assets/images/sign.png',
-            fit: BoxFit.contain,
-            errorBuilder: (_, _, _) => const SizedBox(),
-          ),
-        ),
-      ],
-    );
-  }
-}
 
 class _NumerologyCard extends StatefulWidget {
   const _NumerologyCard();
@@ -1272,26 +941,19 @@ class _JournalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = (constraints.maxWidth * 0.86).clamp(240.0, 320.0);
-        return Center(
-          child: GestureDetector(
-            onTap: () {
-              Navigator.of(context).pushReplacement(
-                PageRouteBuilder(
-                  pageBuilder: (_, _, _) => const JournalPage(),
-                  transitionDuration: Duration.zero,
-                  reverseTransitionDuration: Duration.zero,
-                ),
-              );
-            },
-            child: Image.asset(
-              'assets/images/journalbook.png',
+    return Center(
+      child: GestureDetector(
+        onTap: () {
+          Navigator.of(context).pushReplacement(
+            PageRouteBuilder(
+              pageBuilder: (_, _, _) => const JournalPage(),
+              transitionDuration: Duration.zero,
+              reverseTransitionDuration: Duration.zero,
             ),
-          ),
-        );
-      },
+          );
+        },
+        child: Image.asset('assets/images/journalbook.png'),
+      ),
     );
   }
 }

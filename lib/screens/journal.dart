@@ -1,7 +1,4 @@
-// ignore_for_file: unused_element
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
 import 'package:ui_assessment/constants/colors.dart';
 
@@ -117,7 +114,7 @@ class _JournalPageState extends State<JournalPage> {
                         style: TextStyle(
                           fontFamily: 'Satoshi',
                           fontWeight: FontWeight.w400,
-                          fontVariations: const [FontVariation.weight(400)],
+                          fontVariations: [FontVariation.weight(400)],
                           fontSize: 16,
                           color: AppColors.textPrimary,
                         ),
@@ -183,7 +180,7 @@ class _JournalPageState extends State<JournalPage> {
                           fontFamily: 'Satoshi',
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
-                          fontVariations: const [FontVariation.weight(500)],
+                          fontVariations: [FontVariation.weight(500)],
                           color: AppColors.tealLink,
                         ),
                       ),
@@ -208,12 +205,6 @@ class _JournalPageState extends State<JournalPage> {
     );
   }
 }
-
-const _hintStyle = TextStyle(
-  fontFamily: 'Outfit',
-  fontSize: 14,
-  color: AppColors.textHint,
-);
 
 class _Entry {
   final String day;
@@ -314,7 +305,7 @@ class _EntryCard extends StatelessWidget {
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
                     color: AppColors.tealDate,
-                    fontVariations: const [FontVariation.weight(700)],
+                    fontVariations: [FontVariation.weight(700)],
                     height: 1,
                   ),
                 ),
@@ -326,7 +317,7 @@ class _EntryCard extends StatelessWidget {
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
-                    fontVariations: const [FontVariation.weight(700)],
+                    fontVariations: [FontVariation.weight(700)],
                     height: 1,
                   ),
                 ),
@@ -338,7 +329,7 @@ class _EntryCard extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: AppColors.textCharcoal,
-                    fontVariations: const [FontVariation.weight(500)],
+                    fontVariations: [FontVariation.weight(500)],
                   ),
                 ),
               ],
@@ -361,7 +352,7 @@ class _EntryCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                     height: 1.2,
-                    fontVariations: const [FontVariation.weight(700)],
+                    fontVariations: [FontVariation.weight(700)],
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -375,7 +366,7 @@ class _EntryCard extends StatelessWidget {
                     fontWeight: FontWeight.w400,
                     color: AppColors.textSecondary,
                     height: 1.35,
-                    fontVariations: const [FontVariation.weight(400)],
+                    fontVariations: [FontVariation.weight(400)],
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -386,7 +377,7 @@ class _EntryCard extends StatelessWidget {
                     fontSize: 10,
                     fontWeight: FontWeight.w400,
                     color: AppColors.textCharcoal,
-                    fontVariations: const [FontVariation.weight(400)],
+                    fontVariations: [FontVariation.weight(400)],
                   ),
                 ),
               ],
