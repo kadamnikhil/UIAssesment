@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
 import 'package:ui_assessment/constants/colors.dart';
@@ -123,12 +125,7 @@ class _JournalPageState extends State<JournalPage> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                Center(
-                  child: Image.asset(
-                    'assets/images/journalbook.png',
-                    fit: BoxFit.contain,
-                  ),
-                ),
+                const _JournalCoverFlip(),
                 const SizedBox(height: 22),
                 SizedBox(
                   height: 44,
@@ -473,4 +470,376 @@ class _StarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _JournalCoverFlip extends StatefulWidget {
+  const _JournalCoverFlip();
+
+  @override
+  State<_JournalCoverFlip> createState() => _JournalCoverFlipState();
+}
+
+class _JournalCoverFlipState extends State<_JournalCoverFlip>
+    with SingleTickerProviderStateMixin {
+  static const double _bookWidth = 363;
+  static const double _bookHeight = 418;
+
+  late final AnimationController _flip;
+  bool _hidden = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _flip =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 700),
+        )..addStatusListener((status) {
+          if (status != AnimationStatus.completed || !mounted) return;
+          setState(() => _hidden = true);
+        });
+  }
+
+  @override
+  void dispose() {
+    _flip.dispose();
+    super.dispose();
+  }
+
+  void _open() {
+    if (_hidden || _flip.isAnimating || _flip.value > 0) return;
+    _flip.forward();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _bookWidth),
+        child: AspectRatio(
+          aspectRatio: _bookWidth / _bookHeight,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const MemoryPageCard(),
+              if (!_hidden)
+                AnimatedBuilder(
+                  animation: _flip,
+                  builder: (context, child) {
+                    final t = Curves.easeInOutCubic.transform(_flip.value);
+                    final angle = t * (math.pi / 2);
+                    return ClipRect(
+                      child: Transform(
+                        alignment: Alignment.centerLeft,
+                        filterQuality: FilterQuality.medium,
+                        transform: Matrix4.identity()
+                          ..setEntry(3, 2, 0.0015)
+                          ..rotateY(angle),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: GestureDetector(
+                    onTap: _open,
+                    child: Image.asset(
+                      'assets/images/journalbook.png',
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class MemoryPageCard extends StatelessWidget {
+  const MemoryPageCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: AspectRatio(
+        aspectRatio: 0.87,
+        child: Container(
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFEFA),
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(22),
+              bottomRight: Radius.circular(22),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.13),
+                blurRadius: 30,
+                offset: const Offset(8, 12),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(22),
+              bottomRight: Radius.circular(22),
+            ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final w = constraints.maxWidth;
+                final h = constraints.maxHeight;
+
+                return Stack(
+                  children: [
+                    // Background
+                    Positioned.fill(
+                      child: Container(color: const Color(0xFFFFFEFA)),
+                    ),
+
+                    // Decorative circles and constellation
+                    Positioned.fill(
+                      child: CustomPaint(painter: JournalDecorationPainter()),
+                    ),
+
+                    // Left book spine
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: w * 0.22,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              const Color(0xFFEEECE7),
+                              Colors.white,
+                              const Color(0xFFD8D5CE),
+                              const Color(0xFFF9F8F4),
+                            ],
+                            stops: const [0, 0.55, 0.85, 1],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.12),
+                              blurRadius: 20,
+                              offset: const Offset(8, 0),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // Main content
+                    Positioned(
+                      left: w * 0.325,
+                      right: w * 0.13,
+                      top: h * 0.09,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Page 1',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontFamily: 'Geist',
+                              color: const Color(0xFF777777),
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+
+                          SizedBox(height: h * 0.040),
+
+                          Text(
+                            '12th August, 12:35 PM',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontFamily: 'Geist',
+                              color: const Color(0xFF159DB0),
+                            ),
+                          ),
+
+                          SizedBox(height: h * 0.030),
+
+                          Text(
+                            'A Day To Remember',
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontFamily: 'Satoshi',
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF191919),
+                            ),
+                          ),
+
+                          SizedBox(height: h * 0.035),
+
+                          Text(
+                            'Today Felt Like A Good Day To Slow '
+                            'Down. I Finally Made Time For '
+                            'Something I Had Been Putting Off '
+                            'For A While To Pause, Breathe, And '
+                            'Simply Enjoy The Moment Without '
+                            'Rushing To The Next Thing....',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontFamily: 'Geist',
+                              height: 1.55,
+                              color: const Color(0xFF555555),
+                            ),
+                          ),
+
+                          SizedBox(height: h * 0.15),
+
+                          SizedBox(
+                            width: 135,
+                            height: h * 0.061,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(40),
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFF176A78),
+                                    Color(0xFF55B9A8),
+                                  ],
+                                ),
+                              ),
+                              child: Material(
+                                color: Colors.transparent,
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(40),
+                                  onTap: () {
+                                    debugPrint('Read More clicked');
+                                  },
+                                  child: Center(
+                                    child: Text(
+                                      'Read More',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                        fontFamily: 'Geist',
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class JournalDecorationPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFFB9D3D2).withOpacity(0.65)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.7;
+
+    final center = Offset(size.width * 0.88, size.height * 0.49);
+
+    // Large circular decorative lines
+    for (int i = 0; i < 7; i++) {
+      canvas.drawCircle(center, size.width * (0.145 + i * 0.012), paint);
+    }
+
+    // Inner circles
+    final innerPaint = Paint()
+      ..color = const Color(0xFFB7D0D0).withOpacity(0.75)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.012;
+
+    canvas.drawCircle(
+      Offset(size.width * 0.88, size.height * 0.47),
+      size.width * 0.065,
+      innerPaint,
+    );
+
+    // Diagonal decorative lines
+    canvas.drawLine(
+      Offset(size.width * 0.77, size.height * 0.40),
+      Offset(size.width * 0.61, size.height * 0.94),
+      paint,
+    );
+
+    // Constellation points
+    final points = [
+      Offset(0.57, 0.70),
+      Offset(0.58, 0.73),
+      Offset(0.60, 0.76),
+      Offset(0.66, 0.77),
+      Offset(0.70, 0.81),
+      Offset(0.74, 0.84),
+      Offset(0.77, 0.88),
+      Offset(0.67, 0.90),
+      Offset(0.62, 0.94),
+    ];
+
+    final dotPaint = Paint()
+      ..color = const Color(0xFFBDD5D4)
+      ..style = PaintingStyle.fill;
+
+    final path = Path();
+
+    for (int i = 0; i < points.length; i++) {
+      final p = Offset(size.width * points[i].dx, size.height * points[i].dy);
+
+      if (i == 0) {
+        path.moveTo(p.dx, p.dy);
+      } else {
+        path.lineTo(p.dx, p.dy);
+      }
+
+      canvas.drawCircle(p, i == points.length - 1 ? 4.5 : 2.3, dotPaint);
+    }
+
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = const Color(0xFFBDD5D4).withOpacity(0.8)
+        ..strokeWidth = 1
+        ..style = PaintingStyle.stroke,
+    );
+
+    // Small stars
+    _drawStar(canvas, Offset(size.width * 0.60, size.height * 0.61));
+    _drawStar(canvas, Offset(size.width * 0.75, size.height * 0.85));
+    _drawStar(canvas, Offset(size.width * 0.68, size.height * 0.92));
+  }
+
+  void _drawStar(Canvas canvas, Offset center) {
+    final paint = Paint()
+      ..color = const Color(0xFFBDD5D4)
+      ..style = PaintingStyle.fill;
+
+    final path = Path()
+      ..moveTo(center.dx, center.dy - 8)
+      ..lineTo(center.dx + 2, center.dy - 2)
+      ..lineTo(center.dx + 8, center.dy)
+      ..lineTo(center.dx + 2, center.dy + 2)
+      ..lineTo(center.dx, center.dy + 8)
+      ..lineTo(center.dx - 2, center.dy + 2)
+      ..lineTo(center.dx - 8, center.dy)
+      ..lineTo(center.dx - 2, center.dy - 2)
+      ..close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant JournalDecorationPainter oldDelegate) {
+    return false;
+  }
 }

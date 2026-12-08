@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:ui_assessment/screens/bottomNavigation.dart';
-import 'package:ui_assessment/screens/journal.dart';
 import 'package:ui_assessment/constants/colors.dart';
 
 class HomePage extends StatefulWidget {
@@ -293,6 +292,297 @@ class _HomeSheet extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+class JournalEmptyWidget extends StatelessWidget {
+  final VoidCallback? onWriteEntry;
+
+  const JournalEmptyWidget({super.key, this.onWriteEntry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: AspectRatio(
+        aspectRatio: 0.87,
+        child: Container(
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFEFA),
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(22),
+              bottomRight: Radius.circular(22),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.13),
+                blurRadius: 30,
+                offset: const Offset(8, 12),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(22),
+              bottomRight: Radius.circular(22),
+            ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final w = constraints.maxWidth;
+                final h = constraints.maxHeight;
+
+                return Stack(
+                  children: [
+                    // Background
+                    Positioned.fill(
+                      child: Container(color: const Color(0xFFFFFEFA)),
+                    ),
+
+                    // Decorative background
+                    Positioned.fill(
+                      child: CustomPaint(painter: JournalEmptyPainter()),
+                    ),
+
+                    // Left book spine
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: w * 0.22,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              Color(0xFFEEECE7),
+                              Colors.white,
+                              Color(0xFFD8D5CE),
+                              Color(0xFFFFFEFA),
+                            ],
+                            stops: [0, 0.55, 0.85, 1],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.12),
+                              blurRadius: 20,
+                              offset: const Offset(8, 0),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // Main content
+                    Positioned(
+                      left: w * 0.325,
+                      right: w * 0.10,
+                      top: h * 0.095,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Feather icon
+                          Image.asset("assets/images/bookPenImage.png",height: 80),
+
+                          SizedBox(height: h * 0.018),
+
+                          // Heading
+                          Text(
+                            'Your Thoughts\nDeserves A Place',
+                            style: TextStyle(
+                              fontSize:22,
+                              fontFamily: 'Satoshi',
+                              fontWeight: FontWeight.w800,
+                              height: 1.28,
+                              color: const Color(0xFF191919),
+                            ),
+                          ),
+
+                          SizedBox(height: h * 0.038),
+
+                          // Description
+                          Text(
+                            'Start Your First Entry And Begin Your\n'
+                            'Journalising Journey Today',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontFamily: 'Geist',
+                              height: 1.65,
+                              fontWeight: FontWeight.w100,
+                              color: const Color(0xFF555555),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // Write entry button
+                    Positioned(
+                      left: w * 0.325,
+                      right: w * 0.235,
+                      top: h * 0.755,
+                      height: h * 0.065,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(40),
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF176A78), Color(0xFF55B9A8)],
+                          ),
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(40),
+                            onTap: onWriteEntry,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.edit_square,
+                                  color: Colors.white,
+                                  size: w * 0.038,
+                                ),
+                                SizedBox(width: w * 0.025),
+                                Text(
+                                  'Write Your First Entry',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontFamily: 'Satoshi',
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// Decorative artwork painter
+class JournalEmptyPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFFB9D3D2).withOpacity(0.65)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.7;
+
+    final center = Offset(size.width * 0.90, size.height * 0.40);
+
+    // Circular artwork
+    for (int i = 0; i < 7; i++) {
+      canvas.drawCircle(center, size.width * (0.145 + i * 0.012), paint);
+    }
+
+    // Inner circle
+    final innerPaint = Paint()
+      ..color = const Color(0xFFB7D0D0).withOpacity(0.75)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.012;
+
+    canvas.drawCircle(
+      Offset(size.width * 0.88, size.height * 0.40),
+      size.width * 0.065,
+      innerPaint,
+    );
+
+    // Small circle
+    canvas.drawCircle(
+      Offset(size.width * 0.99, size.height * 0.36),
+      size.width * 0.018,
+      innerPaint,
+    );
+
+    // Diagonal line
+    canvas.drawLine(
+      Offset(size.width * 0.98, size.height * 0.18),
+      Offset(size.width * 0.61, size.height * 0.94),
+      paint,
+    );
+
+    // Constellation
+    final points = [
+      Offset(0.58, 0.68),
+      Offset(0.59, 0.71),
+      Offset(0.60, 0.74),
+      Offset(0.65, 0.78),
+      Offset(0.69, 0.80),
+      Offset(0.74, 0.82),
+      Offset(0.79, 0.84),
+      Offset(0.75, 0.86),
+      Offset(0.69, 0.87),
+      Offset(0.64, 0.88),
+      Offset(0.62, 0.94),
+    ];
+
+    final dotPaint = Paint()
+      ..color = const Color(0xFFBDD5D4)
+      ..style = PaintingStyle.fill;
+
+    final path = Path();
+
+    for (int i = 0; i < points.length; i++) {
+      final p = Offset(size.width * points[i].dx, size.height * points[i].dy);
+
+      if (i == 0) {
+        path.moveTo(p.dx, p.dy);
+      } else {
+        path.lineTo(p.dx, p.dy);
+      }
+
+      canvas.drawCircle(p, i == points.length - 1 ? 4.5 : 2.3, dotPaint);
+    }
+
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = const Color(0xFFBDD5D4)
+        ..strokeWidth = 1
+        ..style = PaintingStyle.stroke,
+    );
+
+    // Stars
+    _drawStar(canvas, Offset(size.width * 0.60, size.height * 0.42));
+
+    _drawStar(canvas, Offset(size.width * 0.63, size.height * 0.53));
+
+    _drawStar(canvas, Offset(size.width * 0.79, size.height * 0.84));
+
+    _drawStar(canvas, Offset(size.width * 0.65, size.height * 0.88));
+  }
+
+  void _drawStar(Canvas canvas, Offset center) {
+    final paint = Paint()
+      ..color = const Color(0xFFBDD5D4)
+      ..style = PaintingStyle.fill;
+
+    final path = Path()
+      ..moveTo(center.dx, center.dy - 8)
+      ..lineTo(center.dx + 2, center.dy - 2)
+      ..lineTo(center.dx + 8, center.dy)
+      ..lineTo(center.dx + 2, center.dy + 2)
+      ..lineTo(center.dx, center.dy + 8)
+      ..lineTo(center.dx - 2, center.dy + 2)
+      ..lineTo(center.dx - 8, center.dy)
+      ..lineTo(center.dx - 2, center.dy - 2)
+      ..close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant JournalEmptyPainter oldDelegate) {
+    return false;
   }
 }
 
@@ -751,7 +1041,11 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [AppColors.numerologyOrbit, Color(0x7376A7AB), Color(0x00FFFCF0)],
+          colors: [
+            AppColors.numerologyOrbit,
+            Color(0x7376A7AB),
+            Color(0x00FFFCF0),
+          ],
           stops: [0.0, 0.51, 0.96],
         ).createShader(Rect.fromLTWH(130 * s, 161.263 * s, 45 * s, 70.737 * s)),
     );
@@ -769,7 +1063,11 @@ class _NumerologyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [AppColors.numerologyOrbit, Color(0x965B7576), Color(0x00FFFBEE)],
+          colors: [
+            AppColors.numerologyOrbit,
+            Color(0x965B7576),
+            Color(0x00FFFBEE),
+          ],
           stops: [0.03, 0.38, 1.0],
         ).createShader(Rect.fromLTWH(175 * s, 161.263 * s, 44 * s, 70.737 * s)),
     );
@@ -936,23 +1234,84 @@ class _NumerologyPainter extends CustomPainter {
   }
 }
 
-class _JournalCard extends StatelessWidget {
+class _JournalCard extends StatefulWidget {
   const _JournalCard();
+  @override
+  State<_JournalCard> createState() => _JournalCardState();
+}
+
+class _JournalCardState extends State<_JournalCard>
+    with SingleTickerProviderStateMixin {
+  static const double _bookWidth = 363;
+  static const double _bookHeight = 418;
+
+  late final AnimationController _flip;
+  bool _hidden = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _flip = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 700),
+    )..addStatusListener((status) {
+      if (status != AnimationStatus.completed || !mounted) return;
+      setState(() => _hidden = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _flip.dispose();
+    super.dispose();
+  }
+
+  void _open() {
+    if (_hidden || _flip.isAnimating || _flip.value > 0) return;
+    _flip.forward();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: GestureDetector(
-        onTap: () {
-          Navigator.of(context).pushReplacement(
-            PageRouteBuilder(
-              pageBuilder: (_, _, _) => const JournalPage(),
-              transitionDuration: Duration.zero,
-              reverseTransitionDuration: Duration.zero,
-            ),
-          );
-        },
-        child: Image.asset('assets/images/journalbook.png'),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _bookWidth),
+        child: AspectRatio(
+          aspectRatio: _bookWidth / _bookHeight,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const JournalEmptyWidget(),
+              if (!_hidden)
+                AnimatedBuilder(
+                  animation: _flip,
+                  builder: (context, child) {
+                    final t = Curves.easeInOutCubic.transform(_flip.value);
+                    final angle = t * (math.pi / 2);
+                    return ClipRect(
+                      child: Transform(
+                        alignment: Alignment.centerLeft,
+                        filterQuality: FilterQuality.medium,
+                        transform: Matrix4.identity()
+                          ..setEntry(3, 2, 0.0015)
+                          ..rotateY(angle),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: GestureDetector(
+                    onTap: _open,
+                    child: Image.asset(
+                      'assets/images/journalbook.png',
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -1233,7 +1592,11 @@ class _ZodiacBackgroundPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [AppColors.backgroundTop, AppColors.backgroundMid, AppColors.backgroundBottom],
+          colors: [
+            AppColors.backgroundTop,
+            AppColors.backgroundMid,
+            AppColors.backgroundBottom,
+          ],
           stops: [0, 0.45, 1],
         ).createShader(rect),
     );
@@ -1242,3 +1605,4 @@ class _ZodiacBackgroundPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
+ 
